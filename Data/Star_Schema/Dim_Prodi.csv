@@ -1,41 +1,42 @@
-id_prodi,nama_program_studi,fakultas,rumpun_ilmu,jenjang,status_prodi,akreditasi_prodi
-54201,Agribisnis,Faperta,Sains,S1,Aktif,Baik Sekali
-54101,Agribisnis,Faperta,Sains,S2,Aktif,Baik Sekali
-54211,Agroteknologi,Faperta,Sains,S1,Aktif,Baik Sekali
-54111,Agroteknologi,Faperta,Sains,S2,Aktif,Baik
-62201,Akuntansi,FEB,Sosial,S1,Aktif,Baik Sekali
-60201,Ekonomi Pembangunan,FEB,Sosial,S1,Aktif,Baik Sekali
-60202,Ekonomi Syari'ah,FEB,Sosial,S1,Aktif,B
-13211,Gizi,FIK,Sains,S1,Aktif,Baik Sekali
-61001,Ilmu Manajemen,FEB,Sosial,S3,Aktif,Baik
-54001,Ilmu Pertanian,Faperta,Sains,S3,Aktif,Terakreditasi Sementara
-67201,Ilmu Politik,FISIP,Sosial,S1,Aktif,B
-55201,Informatika,FT,Sains,S1,Aktif,Baik Sekali
-13201,Kesehatan Masyarakat,FIK,Sains,S1,Aktif,Baik Sekali
-61201,Manajemen,FEB,Sosial,S1,Aktif,Baik Sekali
-61101,Manajemen,FEB,Sosial,S2,Aktif,Baik Sekali
-80206,Manajemen Mutu Halal,FEB,Sosial,S1,Aktif,Terakreditasi Sementara
-86009,Pendidikan,FKIP,Sosial,S3,Aktif,Baik
-88201,Pendidikan Bahasa Indonesia,FKIP,Sosial,S1,Aktif,Unggul
-88203,Pendidikan Bahasa Inggris,FKIP,Sosial,S1,Aktif,Unggul
-84205,Pendidikan Biologi,FKIP,Sains,S1,Aktif,Unggul
-87203,Pendidikan Ekonomi,FKIP,Sosial,S1,Aktif,Unggul
-84203,Pendidikan Fisika,FKIP,Sains,S1,Aktif,Unggul
-87102,Pendidikan Geografi,FKIP,Sosial,S2,Aktif,Baik Sekali
-87202,Pendidikan Geografi,FKIP,Sosial,S1,Aktif,Unggul
-84101,Pendidikan Ilmu Pengetahuan Alam,FKIP,Sains,S2,Aktif,Baik
-85103,Pendidikan Jasmani,FKIP,Sosial,S2,Aktif,Baik
-85201,Pendidikan Jasmani,FKIP,Sosial,S1,Aktif,Unggul
-95102,Pendidikan Kependudukan & Lingkungan Hidup,FKIP,Sosial,S2,Alih Bentuk,-
-86205,Pendidikan Masyarakat,FKIP,Sosial,S1,Aktif,Unggul
-84202,Pendidikan Matematika,FKIP,Sains,S1,Aktif,Unggul
-84102,Pendidikan Matematika,FKIP,Sains,S2,Aktif,Baik Sekali
-86904,Pendidikan Profesi Guru,FKIP,Sosial,Profesi,Aktif,Baik Sekali
-87201,Pendidikan Sejarah,FKIP,Sosial,S1,Aktif,Unggul
-61406,Perbankan dan Keuangan,FEB,Sosial,D3,Aktif,B
-61318,Perbankan dan Keuangan Digital,FEB,Sosial,D4,Aktif,Baik
-49202,Sains Data,FT,Sains,S1,Aktif,-
-57201,Sistem Informasi,FT,Sains,S1,Aktif,Baik Sekali
-20201,Teknik Elektro,FT,Sains,S1,Aktif,Baik Sekali
-22201,Teknik Sipil,FT,Sains,S1,Aktif,Baik
-41223,Teknologi Pangan dan Hasil Pertanian,Faperta,Sains,S1,Aktif,-
+id_prodi,nama_program_studi,program_name_en,jenjang,prodi_jenjang,prodi_jenjang_en,fakultas,rumpun_ilmu,discipline_en,statutory_limit,status_prodi,akreditasi_prodi
+54201,Agribisnis,Agribusiness,S1,Agribisnis (S1),Agribusiness (S1),Faperta,Sains,STEM,30.0,Aktif,Baik Sekali
+54101,Agribisnis,Agribusiness,S2,Agribisnis (S2),Agribusiness (S2),Faperta,Sains,STEM,30.0,Aktif,Baik Sekali
+54211,Agroteknologi,Agrotechnology,S1,Agroteknologi (S1),Agrotechnology (S1),Faperta,Sains,STEM,30.0,Aktif,Baik Sekali
+54111,Agroteknologi,Agrotechnology,S2,Agroteknologi (S2),Agrotechnology (S2),Faperta,Sains,STEM,30.0,Aktif,Baik
+62201,Akuntansi,Accounting,S1,Akuntansi (S1),Accounting (S1),FEB,Sosial,Social/Humanities,45.0,Aktif,Baik Sekali
+60201,Ekonomi Pembangunan,Development Economics,S1,Ekonomi Pembangunan (S1),Development Economics (S1),FEB,Sosial,Social/Humanities,45.0,Aktif,Baik Sekali
+60202,Ekonomi Syari'ah,Islamic Economics,S1,Ekonomi Syari'ah (S1),Islamic Economics (S1),FEB,Sosial,Social/Humanities,45.0,Aktif,B
+13211,Gizi,Nutrition,S1,Gizi (S1),Nutrition (S1),FIK,Sains,STEM,30.0,Aktif,Baik Sekali
+74202,Hukum Bisnis,Business Law,S1,Hukum Bisnis (S1),Business Law (S1),FEB,Sosial,Social/Humanities,45.0,Aktif,-
+61001,Ilmu Manajemen,Management Science,S3,Ilmu Manajemen (S3),Management Science (S3),FEB,Sosial,Social/Humanities,45.0,Aktif,Baik
+54001,Ilmu Pertanian,Agricultural Science,S3,Ilmu Pertanian (S3),Agricultural Science (S3),Faperta,Sains,STEM,30.0,Aktif,Terakreditasi Sementara
+67201,Ilmu Politik,Political Science,S1,Ilmu Politik (S1),Political Science (S1),FISIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+55201,Informatika,Informatics,S1,Informatika (S1),Informatics (S1),FT,Sains,STEM,30.0,Aktif,Baik Sekali
+13201,Kesehatan Masyarakat,Public Health,S1,Kesehatan Masyarakat (S1),Public Health (S1),FIK,Sains,STEM,30.0,Aktif,-
+61201,Manajemen,Management,S1,Manajemen (S1),Management (S1),FEB,Sosial,Social/Humanities,45.0,Aktif,Baik Sekali
+61101,Manajemen,Management,S2,Manajemen (S2),Management (S2),FEB,Sosial,Social/Humanities,45.0,Aktif,Baik Sekali
+80206,Manajemen Mutu Halal,Halal Quality Management,S1,Manajemen Mutu Halal (S1),Halal Quality Management (S1),FEB,Sosial,Social/Humanities,45.0,Aktif,Terakreditasi Sementara
+86009,Pendidikan,Education,S3,Pendidikan (S3),Education (S3),FKIP,Sosial,Social/Humanities,45.0,Aktif,Baik
+88201,Pendidikan Bahasa Indonesia,Indonesian Language Ed.,S1,Pendidikan Bahasa Indonesia (S1),Indonesian Language Ed. (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+88203,Pendidikan Bahasa Inggris,English Language Ed.,S1,Pendidikan Bahasa Inggris (S1),English Language Ed. (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+84205,Pendidikan Biologi,Biology Education,S1,Pendidikan Biologi (S1),Biology Education (S1),FKIP,Sains,STEM,30.0,Aktif,Unggul
+87203,Pendidikan Ekonomi,Economics Education,S1,Pendidikan Ekonomi (S1),Economics Education (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+84203,Pendidikan Fisika,Physics Education,S1,Pendidikan Fisika (S1),Physics Education (S1),FKIP,Sains,STEM,30.0,Aktif,Unggul
+87202,Pendidikan Geografi,Geography Education,S1,Pendidikan Geografi (S1),Geography Education (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+87102,Pendidikan Geografi,Geography Education,S2,Pendidikan Geografi (S2),Geography Education (S2),FKIP,Sosial,Social/Humanities,45.0,Aktif,Baik Sekali
+84101,Pendidikan Ilmu Pengetahuan Alam,Natural Science Ed.,S2,Pendidikan Ilmu Pengetahuan Alam (S2),Natural Science Ed. (S2),FKIP,Sains,STEM,30.0,Aktif,Baik
+85201,Pendidikan Jasmani,Physical Education,S1,Pendidikan Jasmani (S1),Physical Education (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+85103,Pendidikan Jasmani,Physical Education,S2,Pendidikan Jasmani (S2),Physical Education (S2),FKIP,Sosial,Social/Humanities,45.0,Aktif,Baik
+95102,Pendidikan Kependudukan & Lingkungan Hidup,Population & Env. Ed.,S2,Pendidikan Kependudukan & Lingkungan Hidup (S2),Population & Env. Ed. (S2),FKIP,Sosial,Social/Humanities,45.0,Alih Bentuk,-
+86205,Pendidikan Masyarakat,Community Education,S1,Pendidikan Masyarakat (S1),Community Education (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+84202,Pendidikan Matematika,Mathematics Education,S1,Pendidikan Matematika (S1),Mathematics Education (S1),FKIP,Sains,STEM,30.0,Aktif,Unggul
+84102,Pendidikan Matematika,Mathematics Education,S2,Pendidikan Matematika (S2),Mathematics Education (S2),FKIP,Sains,STEM,30.0,Aktif,Baik Sekali
+86904,Pendidikan Profesi Guru,Teacher Prof. Ed. (PPG),Profesi,Pendidikan Profesi Guru (Profesi),Teacher Prof. Ed. (PPG) (Profesi),FKIP,Sosial,Social/Humanities,45.0,Aktif,Baik Sekali
+87201,Pendidikan Sejarah,History Education,S1,Pendidikan Sejarah (S1),History Education (S1),FKIP,Sosial,Social/Humanities,45.0,Aktif,Unggul
+61406,Perbankan dan Keuangan,Banking & Finance,D3,Perbankan dan Keuangan (D3),Banking & Finance (D3),FEB,Sosial,Social/Humanities,45.0,Aktif,B
+61318,Perbankan dan Keuangan Digital,Digital Banking & Finance,D4,Perbankan dan Keuangan Digital (D4),Digital Banking & Finance (D4),FEB,Sosial,Social/Humanities,45.0,Aktif,Baik
+49202,Sains Data,Data Science,S1,Sains Data (S1),Data Science (S1),FT,Sains,STEM,30.0,Aktif,Terakreditasi Pertama
+57201,Sistem Informasi,Information Systems,S1,Sistem Informasi (S1),Information Systems (S1),FT,Sains,STEM,30.0,Aktif,Baik Sekali
+20201,Teknik Elektro,Electrical Engineering,S1,Teknik Elektro (S1),Electrical Engineering (S1),FT,Sains,STEM,30.0,Aktif,Baik Sekali
+22201,Teknik Sipil,Civil Engineering,S1,Teknik Sipil (S1),Civil Engineering (S1),FT,Sains,STEM,30.0,Aktif,Baik
+41223,Teknologi Pangan dan Hasil Pertanian,Food & Agri. Technology,S1,Teknologi Pangan dan Hasil Pertanian (S1),Food & Agri. Technology (S1),Faperta,Sains,STEM,30.0,Aktif,Terakreditasi

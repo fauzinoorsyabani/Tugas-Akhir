@@ -1,6 +1,6 @@
-id_waktu,tahun_pelaporan,semester,tahun
-1,Ganjil 2023,Ganjil,2023
-2,Ganjil 2024,Ganjil,2024
-3,Ganjil 2025,Ganjil,2025
-4,Genap 2023,Genap,2023
-5,Genap 2024,Genap,2024
+id_waktu,tahun_pelaporan,period_en,semester,tahun,chrono_rank
+20231,Ganjil 2023,2023/24 Odd,Ganjil,2023,1
+20232,Genap 2023,2023/24 Even,Genap,2023,2
+20241,Ganjil 2024,2024/25 Odd,Ganjil,2024,3
+20242,Genap 2024,2024/25 Even,Genap,2024,4
+20251,Ganjil 2025,2025/26 Odd,Ganjil,2025,5
