@@ -1,0 +1,394 @@
+{
+  "raw_rows": 16564,
+  "raw_institutions": 44,
+  "col_audit": [
+    {
+      "column": "nama_universitas",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "kode_pt",
+      "nulls": 0,
+      "dashes": 16364,
+      "newlines": 0,
+      "defect_rows": 16364,
+      "defect_pct": 98.79,
+      "defect_type": "DOM header drift ('-' placeholder)"
+    },
+    {
+      "column": "status_pt_univ",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 16364,
+      "defect_pct": 98.79,
+      "defect_type": "Shifted DOM label ('Jenjang' captured)"
+    },
+    {
+      "column": "akreditasi_pt_univ",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 16364,
+      "defect_rows": 16364,
+      "defect_pct": 98.79,
+      "defect_type": "Leaked pagination string ('1\\ndari\\n...')"
+    },
+    {
+      "column": "tahun_pelaporan",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "kode_prodi",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "nama_program_studi",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "status_prodi",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "jenjang",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "akreditasi_prodi",
+      "nulls": 0,
+      "dashes": 3762,
+      "newlines": 0,
+      "defect_rows": 3762,
+      "defect_pct": 22.71,
+      "defect_type": "Missing / unaccredited ('-') placeholder"
+    },
+    {
+      "column": "jumlah_dosen_penghitung_rasio",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 4280,
+      "defect_pct": 25.84,
+      "defect_type": "Missing or zero headcount/denominator"
+    },
+    {
+      "column": "dosen_tetap",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "dosen_tidak_tetap",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "total_dosen",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 0,
+      "defect_pct": 0.0,
+      "defect_type": "Clean / Valid Domain"
+    },
+    {
+      "column": "jumlah_mahasiswa",
+      "nulls": 0,
+      "dashes": 0,
+      "newlines": 0,
+      "defect_rows": 4106,
+      "defect_pct": 24.79,
+      "defect_type": "Missing or zero headcount/denominator"
+    },
+    {
+      "column": "rasio_dosen_mahasiswa",
+      "nulls": 0,
+      "dashes": 4280,
+      "newlines": 0,
+      "defect_rows": 4280,
+      "defect_pct": 25.84,
+      "defect_type": "Unparseable '-' ratio string"
+    }
+  ],
+  "inst_drift_summary": {
+    "100pct_drift_insts": 43,
+    "partial_drift_insts": 0,
+    "0pct_drift_insts": 1,
+    "non_100_insts": [
+      {
+        "nama_universitas": "Universitas Siliwangi",
+        "count": 200,
+        "sum": 0,
+        "mean": 0.0
+      }
+    ]
+  },
+  "collision_audit": {
+    "exact_dupes": 100,
+    "total_excess_key_collision_rows": 672,
+    "unique_colliding_keys": 652,
+    "patterns": {
+      "Aktif + Alih Bentuk": 509,
+      "Aktif + Aktif": 88,
+      "Aktif + Tutup": 20,
+      "Aktif + Aktif + Alih Bentuk": 20,
+      "Alih Bentuk + Tutup": 10,
+      "Tutup + Tutup": 5
+    },
+    "top_institutions": {
+      "Universitas Lambung Mangkurat": 140,
+      "Universitas Jenderal Soedirman": 130,
+      "Universitas Mulawarman": 70,
+      "Universitas Sultan Ageng Tirtayasa": 65,
+      "Universitas Negeri Gorontalo": 48,
+      "Institut Seni Indonesia Surakarta": 45,
+      "Universitas Lampung": 35,
+      "Politeknik Manufaktur Bandung": 20
+    }
+  },
+  "missingness_audit": {
+    "by_status": [
+      {
+        "status": "Aktif",
+        "total": 13456,
+        "missing": 1269,
+        "valid": 12187,
+        "missing_pct": 9.43
+      },
+      {
+        "status": "Alih Bentuk",
+        "total": 584,
+        "missing": 584,
+        "valid": 0,
+        "missing_pct": 100.0
+      },
+      {
+        "status": "Pembinaan",
+        "total": 39,
+        "missing": 39,
+        "valid": 0,
+        "missing_pct": 100.0
+      },
+      {
+        "status": "Tutup",
+        "total": 1813,
+        "missing": 1813,
+        "valid": 0,
+        "missing_pct": 100.0
+      }
+    ],
+    "chi2_status": 9463.43,
+    "p_status": 0.0,
+    "cramer_v_status": 0.7717,
+    "by_degree_active": [
+      {
+        "degree": "D3",
+        "total_active": 1241,
+        "missing_ratio": 81,
+        "missing_pct": 6.53
+      },
+      {
+        "degree": "D4",
+        "total_active": 1390,
+        "missing_ratio": 125,
+        "missing_pct": 8.99
+      },
+      {
+        "degree": "S1",
+        "total_active": 6709,
+        "missing_ratio": 351,
+        "missing_pct": 5.23
+      },
+      {
+        "degree": "S2",
+        "total_active": 2558,
+        "missing_ratio": 245,
+        "missing_pct": 9.58
+      },
+      {
+        "degree": "S3",
+        "total_active": 675,
+        "missing_ratio": 129,
+        "missing_pct": 19.11
+      },
+      {
+        "degree": "Profesi",
+        "total_active": 451,
+        "missing_ratio": 149,
+        "missing_pct": 33.04
+      }
+    ],
+    "chi2_degree_active": 561.21,
+    "p_degree_active": 4.8433216921016645e-119,
+    "cramer_v_degree_active": 0.2076
+  },
+  "warehouse_audit": {
+    "dim_univ_rows": 1,
+    "dim_prodi_rows": 40,
+    "dim_waktu_rows": 5,
+    "fact_rows": 201,
+    "fact_unique_prodi_keys": 41,
+    "dim_unique_prodi_keys": 40,
+    "orphan_fks": [
+      "74202"
+    ],
+    "orphan_fact_rows": 1,
+    "dim_waktu_table": [
+      {
+        "id_waktu": 1,
+        "tahun_pelaporan": "Ganjil 2023",
+        "true_order": 1
+      },
+      {
+        "id_waktu": 2,
+        "tahun_pelaporan": "Ganjil 2024",
+        "true_order": 3
+      },
+      {
+        "id_waktu": 3,
+        "tahun_pelaporan": "Ganjil 2025",
+        "true_order": 5
+      },
+      {
+        "id_waktu": 4,
+        "tahun_pelaporan": "Genap 2023",
+        "true_order": 2
+      },
+      {
+        "id_waktu": 5,
+        "tahun_pelaporan": "Genap 2024",
+        "true_order": 4
+      }
+    ],
+    "dim_waktu_kendall_tau": 0.4,
+    "dim_waktu_kendall_p": 0.4833
+  },
+  "homonymous_ssbi_audit": {
+    "pairs": [
+      {
+        "program": "Agribisnis",
+        "s1_ratio_g25": 12.77,
+        "s2_ratio_g25": 4.82,
+        "true_pooled_g25": 11.58,
+        "looker_naive_sum_g25": 17.59,
+        "inflation_vs_s1_pct": 37.74,
+        "inflation_vs_pooled_pct": 51.9,
+        "looker_5sem_sum": 98.89,
+        "s1_m": 792,
+        "s1_d": 62,
+        "s2_m": 53,
+        "s2_d": 11
+      },
+      {
+        "program": "Agroteknologi",
+        "s1_ratio_g25": 14.32,
+        "s2_ratio_g25": 2.09,
+        "true_pooled_g25": 11.87,
+        "looker_naive_sum_g25": 16.41,
+        "inflation_vs_s1_pct": 14.59,
+        "inflation_vs_pooled_pct": 38.25,
+        "looker_5sem_sum": 86.73,
+        "s1_m": 630,
+        "s1_d": 44,
+        "s2_m": 23,
+        "s2_d": 11
+      },
+      {
+        "program": "Manajemen",
+        "s1_ratio_g25": 47.89,
+        "s2_ratio_g25": 16.75,
+        "true_pooled_g25": 40.27,
+        "looker_naive_sum_g25": 64.64,
+        "inflation_vs_s1_pct": 34.98,
+        "inflation_vs_pooled_pct": 60.52,
+        "looker_5sem_sum": 317.32,
+        "s1_m": 1772,
+        "s1_d": 37,
+        "s2_m": 201,
+        "s2_d": 12
+      },
+      {
+        "program": "Pendidikan Geografi",
+        "s1_ratio_g25": 41.27,
+        "s2_ratio_g25": 5.14,
+        "true_pooled_g25": 29.77,
+        "looker_naive_sum_g25": 46.41,
+        "inflation_vs_s1_pct": 12.45,
+        "inflation_vs_pooled_pct": 55.9,
+        "looker_5sem_sum": 221.8,
+        "s1_m": 619,
+        "s1_d": 15,
+        "s2_m": 36,
+        "s2_d": 7
+      },
+      {
+        "program": "Pendidikan Jasmani",
+        "s1_ratio_g25": 40.32,
+        "s2_ratio_g25": 5.71,
+        "true_pooled_g25": 34.82,
+        "looker_naive_sum_g25": 46.03,
+        "inflation_vs_s1_pct": 14.16,
+        "inflation_vs_pooled_pct": 32.19,
+        "looker_5sem_sum": 192.15,
+        "s1_m": 1492,
+        "s1_d": 37,
+        "s2_m": 40,
+        "s2_d": 7
+      },
+      {
+        "program": "Pendidikan Matematika",
+        "s1_ratio_g25": 23.6,
+        "s2_ratio_g25": 4.89,
+        "true_pooled_g25": 19.28,
+        "looker_naive_sum_g25": 28.49,
+        "inflation_vs_s1_pct": 20.72,
+        "inflation_vs_pooled_pct": 47.77,
+        "looker_5sem_sum": 155.18,
+        "s1_m": 708,
+        "s1_d": 30,
+        "s2_m": 44,
+        "s2_d": 9
+      }
+    ],
+    "mean_inflation_vs_s1_pct": 22.44,
+    "max_inflation_vs_s1_pct": 37.74,
+    "mean_inflation_vs_pooled_pct": 47.76
+  }
+}

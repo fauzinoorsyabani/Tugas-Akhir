@@ -1,0 +1,823 @@
+{
+  "national_problem": {
+    "n_institutions_violating": 14,
+    "n_programs_violating": 41,
+    "n_stem_violating": 29,
+    "n_social_violating": 12,
+    "total_students_affected": 37846,
+    "total_min_hires": 263,
+    "results": {
+      "DP-MaxCompliance": {
+        "10": {
+          "cleared": 10,
+          "cleared_pct": 24.4,
+          "students_cleared": 6455,
+          "students_cleared_pct": 17.1,
+          "overload_red_pct": 3.37,
+          "stem_cleared": 8,
+          "chronic_cleared": 10,
+          "hires_used": 10,
+          "runtime_ms": 0.14
+        },
+        "25": {
+          "cleared": 17,
+          "cleared_pct": 41.5,
+          "students_cleared": 12499,
+          "students_cleared_pct": 33.0,
+          "overload_red_pct": 8.18,
+          "stem_cleared": 12,
+          "chronic_cleared": 17,
+          "hires_used": 25,
+          "runtime_ms": 0.35
+        },
+        "50": {
+          "cleared": 24,
+          "cleared_pct": 58.5,
+          "students_cleared": 18016,
+          "students_cleared_pct": 47.6,
+          "overload_red_pct": 17.35,
+          "stem_cleared": 16,
+          "chronic_cleared": 24,
+          "hires_used": 50,
+          "runtime_ms": 0.703
+        },
+        "75": {
+          "cleared": 29,
+          "cleared_pct": 70.7,
+          "students_cleared": 22822,
+          "students_cleared_pct": 60.3,
+          "overload_red_pct": 35.48,
+          "stem_cleared": 20,
+          "chronic_cleared": 29,
+          "hires_used": 75,
+          "runtime_ms": 1.091
+        },
+        "100": {
+          "cleared": 33,
+          "cleared_pct": 80.5,
+          "students_cleared": 25200,
+          "students_cleared_pct": 66.6,
+          "overload_red_pct": 43.16,
+          "stem_cleared": 23,
+          "chronic_cleared": 33,
+          "hires_used": 100,
+          "runtime_ms": 1.5
+        },
+        "150": {
+          "cleared": 37,
+          "cleared_pct": 90.2,
+          "students_cleared": 28619,
+          "students_cleared_pct": 75.6,
+          "overload_red_pct": 81.24,
+          "stem_cleared": 26,
+          "chronic_cleared": 37,
+          "hires_used": 150,
+          "runtime_ms": 2.258
+        },
+        "200": {
+          "cleared": 40,
+          "cleared_pct": 97.6,
+          "students_cleared": 33941,
+          "students_cleared_pct": 89.7,
+          "overload_red_pct": 93.18,
+          "stem_cleared": 28,
+          "chronic_cleared": 40,
+          "hires_used": 200,
+          "runtime_ms": 2.902
+        },
+        "263": {
+          "cleared": 41,
+          "cleared_pct": 100.0,
+          "students_cleared": 37846,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 29,
+          "chronic_cleared": 41,
+          "hires_used": 263,
+          "runtime_ms": 3.479
+        }
+      },
+      "DP-MaxStudents": {
+        "10": {
+          "cleared": 8,
+          "cleared_pct": 19.5,
+          "students_cleared": 8295,
+          "students_cleared_pct": 21.9,
+          "overload_red_pct": 2.0,
+          "stem_cleared": 5,
+          "chronic_cleared": 8,
+          "hires_used": 10,
+          "runtime_ms": 0.121
+        },
+        "25": {
+          "cleared": 14,
+          "cleared_pct": 34.1,
+          "students_cleared": 13392,
+          "students_cleared_pct": 35.4,
+          "overload_red_pct": 6.32,
+          "stem_cleared": 8,
+          "chronic_cleared": 14,
+          "hires_used": 25,
+          "runtime_ms": 0.338
+        },
+        "50": {
+          "cleared": 22,
+          "cleared_pct": 53.7,
+          "students_cleared": 19348,
+          "students_cleared_pct": 51.1,
+          "overload_red_pct": 14.9,
+          "stem_cleared": 13,
+          "chronic_cleared": 22,
+          "hires_used": 50,
+          "runtime_ms": 0.693
+        },
+        "75": {
+          "cleared": 25,
+          "cleared_pct": 61.0,
+          "students_cleared": 23025,
+          "students_cleared_pct": 60.8,
+          "overload_red_pct": 19.59,
+          "stem_cleared": 15,
+          "chronic_cleared": 25,
+          "hires_used": 75,
+          "runtime_ms": 1.063
+        },
+        "100": {
+          "cleared": 30,
+          "cleared_pct": 73.2,
+          "students_cleared": 26458,
+          "students_cleared_pct": 69.9,
+          "overload_red_pct": 37.05,
+          "stem_cleared": 20,
+          "chronic_cleared": 30,
+          "hires_used": 100,
+          "runtime_ms": 1.423
+        },
+        "150": {
+          "cleared": 35,
+          "cleared_pct": 85.4,
+          "students_cleared": 30896,
+          "students_cleared_pct": 81.6,
+          "overload_red_pct": 52.83,
+          "stem_cleared": 23,
+          "chronic_cleared": 35,
+          "hires_used": 150,
+          "runtime_ms": 2.125
+        },
+        "200": {
+          "cleared": 40,
+          "cleared_pct": 97.6,
+          "students_cleared": 33941,
+          "students_cleared_pct": 89.7,
+          "overload_red_pct": 93.18,
+          "stem_cleared": 28,
+          "chronic_cleared": 40,
+          "hires_used": 200,
+          "runtime_ms": 2.758
+        },
+        "263": {
+          "cleared": 41,
+          "cleared_pct": 100.0,
+          "students_cleared": 37846,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 29,
+          "chronic_cleared": 41,
+          "hires_used": 263,
+          "runtime_ms": 3.378
+        }
+      },
+      "Convex-MinOverload": {
+        "10": {
+          "cleared": 0,
+          "cleared_pct": 0.0,
+          "students_cleared": 0,
+          "students_cleared_pct": 0.0,
+          "overload_red_pct": 26.37,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 10,
+          "runtime_ms": 0.205
+        },
+        "25": {
+          "cleared": 2,
+          "cleared_pct": 4.9,
+          "students_cleared": 437,
+          "students_cleared_pct": 1.2,
+          "overload_red_pct": 39.86,
+          "stem_cleared": 2,
+          "chronic_cleared": 2,
+          "hires_used": 25,
+          "runtime_ms": 0.504
+        },
+        "50": {
+          "cleared": 4,
+          "cleared_pct": 9.8,
+          "students_cleared": 1827,
+          "students_cleared_pct": 4.8,
+          "overload_red_pct": 53.84,
+          "stem_cleared": 2,
+          "chronic_cleared": 4,
+          "hires_used": 50,
+          "runtime_ms": 0.982
+        },
+        "75": {
+          "cleared": 7,
+          "cleared_pct": 17.1,
+          "students_cleared": 2877,
+          "students_cleared_pct": 7.6,
+          "overload_red_pct": 64.81,
+          "stem_cleared": 5,
+          "chronic_cleared": 7,
+          "hires_used": 75,
+          "runtime_ms": 1.416
+        },
+        "100": {
+          "cleared": 8,
+          "cleared_pct": 19.5,
+          "students_cleared": 3065,
+          "students_cleared_pct": 8.1,
+          "overload_red_pct": 73.69,
+          "stem_cleared": 6,
+          "chronic_cleared": 8,
+          "hires_used": 100,
+          "runtime_ms": 1.834
+        },
+        "150": {
+          "cleared": 15,
+          "cleared_pct": 36.6,
+          "students_cleared": 6887,
+          "students_cleared_pct": 18.2,
+          "overload_red_pct": 86.86,
+          "stem_cleared": 12,
+          "chronic_cleared": 15,
+          "hires_used": 150,
+          "runtime_ms": 2.56
+        },
+        "200": {
+          "cleared": 23,
+          "cleared_pct": 56.1,
+          "students_cleared": 15383,
+          "students_cleared_pct": 40.6,
+          "overload_red_pct": 94.83,
+          "stem_cleared": 16,
+          "chronic_cleared": 23,
+          "hires_used": 200,
+          "runtime_ms": 3.169
+        },
+        "263": {
+          "cleared": 41,
+          "cleared_pct": 100.0,
+          "students_cleared": 37846,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 29,
+          "chronic_cleared": 41,
+          "hires_used": 263,
+          "runtime_ms": 3.626
+        }
+      },
+      "VPI-SeverityFirst": {
+        "10": {
+          "cleared": 1,
+          "cleared_pct": 2.4,
+          "students_cleared": 203,
+          "students_cleared_pct": 0.5,
+          "overload_red_pct": 18.82,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 10,
+          "runtime_ms": 0.024
+        },
+        "25": {
+          "cleared": 1,
+          "cleared_pct": 2.4,
+          "students_cleared": 203,
+          "students_cleared_pct": 0.5,
+          "overload_red_pct": 21.2,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 25,
+          "runtime_ms": 0.019
+        },
+        "50": {
+          "cleared": 1,
+          "cleared_pct": 2.4,
+          "students_cleared": 203,
+          "students_cleared_pct": 0.5,
+          "overload_red_pct": 23.74,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 50,
+          "runtime_ms": 0.018
+        },
+        "75": {
+          "cleared": 2,
+          "cleared_pct": 4.9,
+          "students_cleared": 4108,
+          "students_cleared_pct": 10.9,
+          "overload_red_pct": 30.12,
+          "stem_cleared": 2,
+          "chronic_cleared": 2,
+          "hires_used": 75,
+          "runtime_ms": 0.018
+        },
+        "100": {
+          "cleared": 4,
+          "cleared_pct": 9.8,
+          "students_cleared": 5671,
+          "students_cleared_pct": 15.0,
+          "overload_red_pct": 40.82,
+          "stem_cleared": 4,
+          "chronic_cleared": 4,
+          "hires_used": 100,
+          "runtime_ms": 0.018
+        },
+        "150": {
+          "cleared": 8,
+          "cleared_pct": 19.5,
+          "students_cleared": 9258,
+          "students_cleared_pct": 24.5,
+          "overload_red_pct": 63.65,
+          "stem_cleared": 6,
+          "chronic_cleared": 8,
+          "hires_used": 150,
+          "runtime_ms": 0.022
+        },
+        "200": {
+          "cleared": 15,
+          "cleared_pct": 36.6,
+          "students_cleared": 16294,
+          "students_cleared_pct": 43.1,
+          "overload_red_pct": 80.88,
+          "stem_cleared": 12,
+          "chronic_cleared": 15,
+          "hires_used": 200,
+          "runtime_ms": 0.019
+        },
+        "263": {
+          "cleared": 41,
+          "cleared_pct": 100.0,
+          "students_cleared": 37846,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 29,
+          "chronic_cleared": 41,
+          "hires_used": 263,
+          "runtime_ms": 0.019
+        }
+      },
+      "Baseline-Single45": {
+        "10": {
+          "cleared": 0,
+          "cleared_pct": 0.0,
+          "students_cleared": 0,
+          "students_cleared_pct": 0.0,
+          "overload_red_pct": 18.7,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 10,
+          "runtime_ms": 0.018,
+          "wasted_unguided_slots": 0
+        },
+        "25": {
+          "cleared": 2,
+          "cleared_pct": 4.9,
+          "students_cleared": 2145,
+          "students_cleared_pct": 5.7,
+          "overload_red_pct": 26.52,
+          "stem_cleared": 0,
+          "chronic_cleared": 2,
+          "hires_used": 25,
+          "runtime_ms": 0.015,
+          "wasted_unguided_slots": 0
+        },
+        "50": {
+          "cleared": 3,
+          "cleared_pct": 7.3,
+          "students_cleared": 5329,
+          "students_cleared_pct": 14.1,
+          "overload_red_pct": 30.47,
+          "stem_cleared": 0,
+          "chronic_cleared": 3,
+          "hires_used": 50,
+          "runtime_ms": 0.012,
+          "wasted_unguided_slots": 0
+        },
+        "75": {
+          "cleared": 4,
+          "cleared_pct": 9.8,
+          "students_cleared": 6048,
+          "students_cleared_pct": 16.0,
+          "overload_red_pct": 39.34,
+          "stem_cleared": 0,
+          "chronic_cleared": 4,
+          "hires_used": 75,
+          "runtime_ms": 0.012,
+          "wasted_unguided_slots": 0
+        },
+        "100": {
+          "cleared": 8,
+          "cleared_pct": 19.5,
+          "students_cleared": 10755,
+          "students_cleared_pct": 28.4,
+          "overload_red_pct": 49.95,
+          "stem_cleared": 0,
+          "chronic_cleared": 8,
+          "hires_used": 100,
+          "runtime_ms": 0.012,
+          "wasted_unguided_slots": 0
+        },
+        "150": {
+          "cleared": 12,
+          "cleared_pct": 29.3,
+          "students_cleared": 14475,
+          "students_cleared_pct": 38.2,
+          "overload_red_pct": 54.8,
+          "stem_cleared": 0,
+          "chronic_cleared": 12,
+          "hires_used": 109,
+          "runtime_ms": 0.014,
+          "wasted_unguided_slots": 41
+        },
+        "200": {
+          "cleared": 12,
+          "cleared_pct": 29.3,
+          "students_cleared": 14475,
+          "students_cleared_pct": 38.2,
+          "overload_red_pct": 54.8,
+          "stem_cleared": 0,
+          "chronic_cleared": 12,
+          "hires_used": 109,
+          "runtime_ms": 0.012,
+          "wasted_unguided_slots": 91
+        },
+        "263": {
+          "cleared": 12,
+          "cleared_pct": 29.3,
+          "students_cleared": 14475,
+          "students_cleared_pct": 38.2,
+          "overload_red_pct": 54.8,
+          "stem_cleared": 0,
+          "chronic_cleared": 12,
+          "hires_used": 109,
+          "runtime_ms": 0.013,
+          "wasted_unguided_slots": 154
+        }
+      }
+    }
+  },
+  "unsil_problem": {
+    "n_programs_violating": 7,
+    "total_students_affected": 6844,
+    "total_min_hires": 21,
+    "results": {
+      "DP-MaxCompliance": {
+        "3": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 2028,
+          "students_cleared_pct": 29.6,
+          "overload_red_pct": 17.19,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 3,
+          "runtime_ms": 0.01
+        },
+        "5": {
+          "cleared": 3,
+          "cleared_pct": 42.9,
+          "students_cleared": 2634,
+          "students_cleared_pct": 38.5,
+          "overload_red_pct": 24.56,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 5,
+          "runtime_ms": 0.013
+        },
+        "8": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4406,
+          "students_cleared_pct": 64.4,
+          "overload_red_pct": 32.06,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 8,
+          "runtime_ms": 0.019
+        },
+        "10": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4741,
+          "students_cleared_pct": 69.3,
+          "overload_red_pct": 38.72,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 10,
+          "runtime_ms": 0.023
+        },
+        "15": {
+          "cleared": 6,
+          "cleared_pct": 85.7,
+          "students_cleared": 6049,
+          "students_cleared_pct": 88.4,
+          "overload_red_pct": 69.43,
+          "stem_cleared": 2,
+          "chronic_cleared": 1,
+          "hires_used": 15,
+          "runtime_ms": 0.039
+        },
+        "21": {
+          "cleared": 7,
+          "cleared_pct": 100.0,
+          "students_cleared": 6844,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 3,
+          "chronic_cleared": 2,
+          "hires_used": 21,
+          "runtime_ms": 0.041
+        }
+      },
+      "DP-MaxStudents": {
+        "3": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 2028,
+          "students_cleared_pct": 29.6,
+          "overload_red_pct": 17.19,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 3,
+          "runtime_ms": 0.008
+        },
+        "5": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 3189,
+          "students_cleared_pct": 46.6,
+          "overload_red_pct": 19.5,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 5,
+          "runtime_ms": 0.016
+        },
+        "8": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4406,
+          "students_cleared_pct": 64.4,
+          "overload_red_pct": 32.06,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 8,
+          "runtime_ms": 0.018
+        },
+        "10": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4741,
+          "students_cleared_pct": 69.3,
+          "overload_red_pct": 38.72,
+          "stem_cleared": 1,
+          "chronic_cleared": 1,
+          "hires_used": 10,
+          "runtime_ms": 0.022
+        },
+        "15": {
+          "cleared": 6,
+          "cleared_pct": 85.7,
+          "students_cleared": 6049,
+          "students_cleared_pct": 88.4,
+          "overload_red_pct": 69.43,
+          "stem_cleared": 2,
+          "chronic_cleared": 1,
+          "hires_used": 15,
+          "runtime_ms": 0.032
+        },
+        "21": {
+          "cleared": 7,
+          "cleared_pct": 100.0,
+          "students_cleared": 6844,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 3,
+          "chronic_cleared": 2,
+          "hires_used": 21,
+          "runtime_ms": 0.039
+        }
+      },
+      "Convex-MinOverload": {
+        "3": {
+          "cleared": 0,
+          "cleared_pct": 0.0,
+          "students_cleared": 0,
+          "students_cleared_pct": 0.0,
+          "overload_red_pct": 28.83,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 3,
+          "runtime_ms": 0.013
+        },
+        "5": {
+          "cleared": 0,
+          "cleared_pct": 0.0,
+          "students_cleared": 0,
+          "students_cleared_pct": 0.0,
+          "overload_red_pct": 41.73,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 5,
+          "runtime_ms": 0.021
+        },
+        "8": {
+          "cleared": 1,
+          "cleared_pct": 14.3,
+          "students_cleared": 611,
+          "students_cleared_pct": 8.9,
+          "overload_red_pct": 58.63,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 8,
+          "runtime_ms": 0.03
+        },
+        "10": {
+          "cleared": 1,
+          "cleared_pct": 14.3,
+          "students_cleared": 611,
+          "students_cleared_pct": 8.9,
+          "overload_red_pct": 68.55,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 10,
+          "runtime_ms": 0.037
+        },
+        "15": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 1313,
+          "students_cleared_pct": 19.2,
+          "overload_red_pct": 89.14,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 15,
+          "runtime_ms": 0.055
+        },
+        "21": {
+          "cleared": 7,
+          "cleared_pct": 100.0,
+          "students_cleared": 6844,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 3,
+          "chronic_cleared": 2,
+          "hires_used": 21,
+          "runtime_ms": 0.064
+        }
+      },
+      "VPI-SeverityFirst": {
+        "3": {
+          "cleared": 0,
+          "cleared_pct": 0.0,
+          "students_cleared": 0,
+          "students_cleared_pct": 0.0,
+          "overload_red_pct": 18.41,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 3,
+          "runtime_ms": 0.005
+        },
+        "5": {
+          "cleared": 0,
+          "cleared_pct": 0.0,
+          "students_cleared": 0,
+          "students_cleared_pct": 0.0,
+          "overload_red_pct": 28.32,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 5,
+          "runtime_ms": 0.004
+        },
+        "8": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 1406,
+          "students_cleared_pct": 20.5,
+          "overload_red_pct": 45.91,
+          "stem_cleared": 1,
+          "chronic_cleared": 2,
+          "hires_used": 8,
+          "runtime_ms": 0.004
+        },
+        "10": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 1406,
+          "students_cleared_pct": 20.5,
+          "overload_red_pct": 64.59,
+          "stem_cleared": 1,
+          "chronic_cleared": 2,
+          "hires_used": 10,
+          "runtime_ms": 0.004
+        },
+        "15": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 3049,
+          "students_cleared_pct": 44.5,
+          "overload_red_pct": 83.29,
+          "stem_cleared": 2,
+          "chronic_cleared": 2,
+          "hires_used": 15,
+          "runtime_ms": 0.004
+        },
+        "21": {
+          "cleared": 7,
+          "cleared_pct": 100.0,
+          "students_cleared": 6844,
+          "students_cleared_pct": 100.0,
+          "overload_red_pct": 100.0,
+          "stem_cleared": 3,
+          "chronic_cleared": 2,
+          "hires_used": 21,
+          "runtime_ms": 0.004
+        }
+      },
+      "Baseline-Single45": {
+        "3": {
+          "cleared": 1,
+          "cleared_pct": 14.3,
+          "students_cleared": 702,
+          "students_cleared_pct": 10.3,
+          "overload_red_pct": 23.34,
+          "stem_cleared": 0,
+          "chronic_cleared": 0,
+          "hires_used": 3,
+          "runtime_ms": 0.004,
+          "wasted_unguided_slots": 0
+        },
+        "5": {
+          "cleared": 2,
+          "cleared_pct": 28.6,
+          "students_cleared": 1313,
+          "students_cleared_pct": 19.2,
+          "overload_red_pct": 38.69,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 5,
+          "runtime_ms": 0.004,
+          "wasted_unguided_slots": 0
+        },
+        "8": {
+          "cleared": 3,
+          "cleared_pct": 42.9,
+          "students_cleared": 3085,
+          "students_cleared_pct": 45.1,
+          "overload_red_pct": 46.19,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 8,
+          "runtime_ms": 0.004,
+          "wasted_unguided_slots": 0
+        },
+        "10": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4502,
+          "students_cleared_pct": 65.8,
+          "overload_red_pct": 48.03,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 9,
+          "runtime_ms": 0.004,
+          "wasted_unguided_slots": 1
+        },
+        "15": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4502,
+          "students_cleared_pct": 65.8,
+          "overload_red_pct": 48.03,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 9,
+          "runtime_ms": 0.004,
+          "wasted_unguided_slots": 6
+        },
+        "21": {
+          "cleared": 4,
+          "cleared_pct": 57.1,
+          "students_cleared": 4502,
+          "students_cleared_pct": 65.8,
+          "overload_red_pct": 48.03,
+          "stem_cleared": 0,
+          "chronic_cleared": 1,
+          "hires_used": 9,
+          "runtime_ms": 0.004,
+          "wasted_unguided_slots": 12
+        }
+      }
+    }
+  }
+}
