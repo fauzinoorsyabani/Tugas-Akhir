@@ -136,18 +136,57 @@ def test_overleaf_zip_bundles_integrity():
         "Scopus_BI_Manuscript", "Overleaf_Bundles",
     )
     bundles = [
-        ("Paper1_AJSTD_Overleaf_Bundle.zip", 6),
-        ("Paper2_Springer_JIOS_Overleaf_Bundle.zip", 3),
-        ("Paper3_IEEEtran_Overleaf_Bundle.zip", 2),
+        ("Paper1_SpringerNature_EAIT_Official_snjnl.zip", 6, ["sn-jnl.cls", "sn-basic.bst", "sn-apacite.bst", "sn-bibliography.bib"]),
+        ("Paper1_AJSTD_Overleaf_Bundle.zip", 6, []),
+        ("Paper2_SpringerNature_ISeB_Official_snjnl.zip", 3, ["sn-jnl.cls", "sn-basic.bst", "sn-apacite.bst", "sn-bibliography.bib"]),
+        ("Paper2_Springer_JIOS_Overleaf_Bundle.zip", 3, ["sn-jnl.cls", "sn-basic.bst", "sn-bibliography.bib"]),
+        ("Paper3_IEEEtran_Overleaf_Bundle.zip", 2, ["IEEEtran.cls", "IEEEtran.bst"]),
     ]
-    for zname, min_figs in bundles:
+    for zname, min_figs, req_assets in bundles:
         zp = os.path.join(zdir, zname)
         assert os.path.exists(zp), f"Missing Overleaf ZIP bundle: {zp}"
         with zipfile.ZipFile(zp, "r") as zf:
             names = set(zf.namelist())
             assert "main.tex" in names
+            for asset in req_assets:
+                assert asset in names, f"{zname} missing official publisher asset {asset}"
             tex_src = zf.read("main.tex").decode("utf-8")
+            assert len(re.findall(r"\*\*[^*\n]{2,80}\*\*", tex_src)) == 0, f"{zname} has leaked Markdown **"
             refs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex_src)
             assert len(refs) == min_figs
             for rf in refs:
                 assert rf in names, f"{zname} missing referenced image {rf}"
+
+
+def test_official_publisher_submission_packages():
+    """Verify official AJSTD, JIOS (B5 Charis SIL), Springer Nature sn-jnl, and IEEE A4 deliverables."""
+    off = os.path.join(
+        PROJECT_ROOT, "Skripsi", "Jurnal", "Publikasi_Jurnal_AJSTD",
+        "Scopus_BI_Manuscript", "Official_Submissions",
+    )
+    required = [
+        os.path.join(off, "Paper1_AJSTD_EditorialManager", "01_AJSTD_Title_Page.docx"),
+        os.path.join(off, "Paper1_AJSTD_EditorialManager", "02_AJSTD_Main_Manuscript_TextOnly.docx"),
+        os.path.join(off, "Paper1_AJSTD_EditorialManager", "03_AJSTD_Tables_Separate.docx"),
+        os.path.join(off, "Paper1_AJSTD_EditorialManager", "04_AJSTD_Cover_Letter.docx"),
+        os.path.join(off, "Paper1_SpringerNature_EAIT_LaTeX", "sn-jnl.cls"),
+        os.path.join(off, "Paper1_SpringerNature_EAIT_LaTeX", "sn-bibliography.bib"),
+        os.path.join(off, "Paper2_JIOS_ScholarOne", "01_JIOS_Paper2_Title_Page.docx"),
+        os.path.join(off, "Paper2_JIOS_ScholarOne", "02_JIOS_Paper2_Anonymized_Manuscript.docx"),
+        os.path.join(off, "Paper2_JIOS_ScholarOne", "JIOS_Paper2_ScholarOne_Upload.zip"),
+        os.path.join(off, "Paper2_SpringerNature_ISeB_LaTeX", "sn-jnl.cls"),
+        os.path.join(off, "Paper2_SpringerNature_ISeB_LaTeX", "sn-bibliography.bib"),
+        os.path.join(off, "Paper3_IEEE_Conference", "03_Paper3_IEEE_A4_Official_Format.docx"),
+        os.path.join(off, "Paper3_IEEE_Conference", "IEEEtran.cls"),
+    ]
+    for p in required:
+        assert os.path.isfile(p) and os.path.getsize(p) > 2000, f"Missing/empty official submission file: {p}"
+    with zipfile.ZipFile(os.path.join(off, "Paper2_JIOS_ScholarOne", "JIOS_Paper2_ScholarOne_Upload.zip")) as zf:
+        znames = set(zf.namelist())
+        for req_f in [
+            "01_JIOS_Paper2_Title_Page.docx",
+            "01_JIOS_Paper2_Title_Page.pdf",
+            "02_JIOS_Paper2_Anonymized_Manuscript.docx",
+            "02_JIOS_Paper2_Anonymized_Manuscript.pdf",
+        ]:
+            assert req_f in znames, f"JIOS upload ZIP missing {req_f}"

@@ -1,5 +1,6 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -86,16 +87,16 @@ MOCLAP evaluates three governance objectives simultaneously in (4)--(6):
 For interpretability across datasets, $f_2(x)$ is reported as percentage overload reduction $\text{OR}(x) = [1 - f_2(x)/f_2(0)] \times 100\%$.
 
 \subsection{Optimality Property and Benchmarked Algorithms}
-**Proposition 1 (Discrete Convexity of $g_i$).** For every program $i \in \mathcal{V}$ and integer $x_i \in \{0, \dots, c_i - 1\}$, the marginal overload drop $\delta_i(x_i) = g_i(x_i) - g_i(x_i + 1)$ is strictly decreasing in $x_i$.
+\textbf{Proposition 1 (Discrete Convexity of $g_i$).} For every program $i \in \mathcal{V}$ and integer $x_i \in \{0, \dots, c_i - 1\}$, the marginal overload drop $\delta_i(x_i) = g_i(x_i) - g_i(x_i + 1)$ is strictly decreasing in $x_i$.
 
 \textit{Proof sketch:} On the active violating domain $x_i \le c_i - 2$, $r_i(x_i) > \tau_i$ and $r_i(x_i+1) > \tau_i$, so $\delta_i(x_i) = \frac{M_i}{\tau_i}\left(\frac{1}{D_i+x_i} - \frac{1}{D_i+x_i+1}\right) = \frac{M_i}{\tau_i (D_i+x_i)(D_i+x_i+1)}$, which strictly decreases with $x_i$. At the final clearing hire $x_i = c_i - 1$, $g_i(c_i) = 0$ truncates the remaining excess from above, preserving non-increasing marginal increments. By Katoh and Ibaraki's theorem for separable convex allocation \cite{b14}, iteratively assigning each unit hire to $\arg\max_i \delta_i(x_i)$ guarantees global optimality for $f_2(x)$.
 
 We benchmark five algorithms across identical fiscal budgets:
 
 \begin{enumerate}
-\item **DP-MaxCompliance (Exact $f_1$):** 0-1 Knapsack dynamic programming maximizing $f_1(x)$ with secondary tie-breaker maximizing $f_3(x)$ in $O(n B)$ time, assigning any residual budget below $\min c_i$ via $\arg\max_i \delta_i(x_i)$.
-\item **DP-MaxStudents (Exact $f_3$):** 0-1 Knapsack dynamic programming maximizing $f_3(x)$ with secondary tie-breaker maximizing $f_1(x)$ in $O(n B)$ time.
-\item **Convex-MinOverload (Exact $f_2$):** Unit-step marginal greedy optimizer selecting $\arg\max_{i: x_i < c_i} \delta_i(x_i)$ at each budget step $1 \dots B$ in $O(B \log n)$ time.
+\item \textbf{DP-MaxCompliance (Exact $f_1$):} 0-1 Knapsack dynamic programming maximizing $f_1(x)$ with secondary tie-breaker maximizing $f_3(x)$ in $O(n B)$ time, assigning any residual budget below $\min c_i$ via $\arg\max_i \delta_i(x_i)$.
+\item \textbf{DP-MaxStudents (Exact $f_3$):} 0-1 Knapsack dynamic programming maximizing $f_3(x)$ with secondary tie-breaker maximizing $f_1(x)$ in $O(n B)$ time.
+\item \textbf{Convex-MinOverload (Exact $f_2$):} Unit-step marginal greedy optimizer selecting $\arg\max_{i: x_i < c_i} \delta_i(x_i)$ at each budget step $1 \dots B$ in $O(B \log n)$ time.
 \item \textbf{VPI-SeverityFirst (Heuristic):} Prioritizes programs sequentially by descending historical persistence $\text{VPI}_i$ and initial relative excess $g_i(0)$, allocating full $c_i$ before moving to the next unit.
 \item \textbf{Baseline-Single45 (Status-Quo Audit):} Reflects conventional Indonesian uniform \texttt{>1:45} oversight, perceiving violations only when $r_i(0) > 45$ and capping allocations at $\lceil M_i/45 \rceil - D_i$, leaving STEM breaches in $(30, 45]$ completely unfunded.
 \end{enumerate}
@@ -113,27 +114,27 @@ Table I compares all five algorithms across the 41 national non-PPG violating pr
 \toprule
 \textbf{Budget ($B$)} & \textbf{Algorithm} & \textbf{Cleared Programs ($f_1$, \%)} & \textbf{Beneficiary Students ($f_3$, \%)} & \textbf{Overload Red. ($\text{OR}$, \%)} & \textbf{Runtime (ms)} \\
 \midrule
-**$B = 25$** & DP-MaxCompliance & \textbf{17 / 41 (41.5\%)} & 12,499 (33.0\%) & 8.18\% & 0.350 \\
+\textbf{$B = 25$} & DP-MaxCompliance & \textbf{17 / 41 (41.5\%)} & 12,499 (33.0\%) & 8.18\% & 0.350 \\
 \textit{(9.5\% of max)} & DP-MaxStudents & 14 / 41 (34.1\%) & \textbf{13,392 (35.4\%)} & 6.32\% & 0.338 \\
  & Convex-MinOverload & 2 / 41 (4.9\%) & 437 (1.2\%) & \textbf{39.86\%} & 0.504 \\
  & VPI-SeverityFirst & 1 / 41 (2.4\%) & 203 (0.5\%) & 21.20\% & 0.019 \\
  & Baseline-Single45 & 2 / 41 (4.9\%) & 2,145 (5.7\%) & 26.52\% & 0.015 \\
-**$B = 50$** & DP-MaxCompliance & \textbf{24 / 41 (58.5\%)} & 18,016 (47.6\%) & 17.35\% & 0.703 \\
+\textbf{$B = 50$} & DP-MaxCompliance & \textbf{24 / 41 (58.5\%)} & 18,016 (47.6\%) & 17.35\% & 0.703 \\
 \textit{(19.0\% of max)} & DP-MaxStudents & 22 / 41 (53.7\%) & \textbf{19,348 (51.1\%)} & 14.90\% & 0.693 \\
  & Convex-MinOverload & 4 / 41 (9.8\%) & 1,827 (4.8\%) & \textbf{53.84\%} & 0.982 \\
  & VPI-SeverityFirst & 1 / 41 (2.4\%) & 203 (0.5\%) & 23.74\% & 0.018 \\
  & Baseline-Single45 & 3 / 41 (7.3\%) & 5,329 (14.1\%) & 30.47\% & 0.012 \\
-**$B = 100$** & DP-MaxCompliance & \textbf{33 / 41 (80.5\%)} & 25,200 (66.6\%) & 43.16\% & 1.500 \\
+\textbf{$B = 100$} & DP-MaxCompliance & \textbf{33 / 41 (80.5\%)} & 25,200 (66.6\%) & 43.16\% & 1.500 \\
 \textit{(38.0\% of max)} & DP-MaxStudents & 30 / 41 (73.2\%) & \textbf{26,458 (69.9\%)} & 37.05\% & 1.423 \\
  & Convex-MinOverload & 8 / 41 (19.5\%) & 3,065 (8.1\%) & \textbf{73.69\%} & 1.834 \\
  & VPI-SeverityFirst & 4 / 41 (9.8\%) & 5,671 (15.0\%) & 40.82\% & 0.018 \\
  & Baseline-Single45 & 8 / 41 (19.5\%) & 10,755 (28.4\%) & 49.95\% & 0.012 \\
-**$B = 150$** & DP-MaxCompliance & \textbf{37 / 41 (90.2\%)} & 28,619 (75.6\%) & 81.24\% & 2.258 \\
+\textbf{$B = 150$} & DP-MaxCompliance & \textbf{37 / 41 (90.2\%)} & 28,619 (75.6\%) & 81.24\% & 2.258 \\
 \textit{(57.0\% of max)} & DP-MaxStudents & 35 / 41 (85.4\%) & \textbf{30,896 (81.6\%)} & 52.83\% & 2.125 \\
  & Convex-MinOverload & 15 / 41 (36.6\%) & 6,887 (18.2\%) & \textbf{86.86\%} & 2.560 \\
  & VPI-SeverityFirst & 8 / 41 (19.5\%) & 9,258 (24.5\%) & 63.65\% & 0.022 \\
  & Baseline-Single45 & 12 / 41 (29.3\%) & 14,475 (38.2\%) & 54.80\% & 0.014 \\
-**$B = 263$** & All 4 Dual-Threshold Solvers & \textbf{41 / 41 (100.0\%)} & \textbf{37,846 (100.0\%)} & \textbf{100.00\%} & 0.019--3.626 \\
+\textbf{$B = 263$} & All 4 Dual-Threshold Solvers & \textbf{41 / 41 (100.0\%)} & \textbf{37,846 (100.0\%)} & \textbf{100.00\%} & 0.019--3.626 \\
 \textit{(100\% of max)} & Baseline-Single45 & 12 / 41 (29.3\%) & 14,475 (38.2\%) & 54.80\% & 0.013 \\
 \bottomrule
 \end{tabular}
@@ -149,7 +150,7 @@ Table I compares all five algorithms across the 41 national non-PPG violating pr
 Three strong empirical findings emerge from Table I and Fig. 1:
 
 \begin{enumerate}
-\item \textbf{High Marginal Yield Under Severe Scarcity:} Funding only **19.0\% of the national deficit ($B = 50$ hires)** enables \texttt{DP-MaxCompliance} to clear \textbf{58.5\% (24/41)} of all violating programs nationwide and \texttt{DP-MaxStudents} to lift \textbf{51.1\% (19,348/37,846)} of all overloaded students into statutory compliance. At **38.0\% budget ($B = 100$ hires)**, \texttt{DP-MaxCompliance} clears \textbf{80.5\% (33/41)} of programs and \texttt{DP-MaxStudents} reaches \textbf{69.9\% (26,458)} of students.
+\item \textbf{High Marginal Yield Under Severe Scarcity:} Funding only \textbf{19.0\% of the national deficit ($B = 50$ hires)} enables \texttt{DP-MaxCompliance} to clear \textbf{58.5\% (24/41)} of all violating programs nationwide and \texttt{DP-MaxStudents} to lift \textbf{51.1\% (19,348/37,846)} of all overloaded students into statutory compliance. At \textbf{38.0\% budget ($B = 100$ hires)}, \texttt{DP-MaxCompliance} clears \textbf{80.5\% (33/41)} of programs and \texttt{DP-MaxStudents} reaches \textbf{69.9\% (26,458)} of students.
 \item \textbf{Sharp Structural Trade-Off Between Binary Clearance and Severity Smoothing:} At $B = 100$, \texttt{Convex-MinOverload} achieves \textbf{73.69\%} total overload reduction compared with 43.16\% for \texttt{DP-MaxCompliance}, because convex marginal steps prioritize extreme outliers first (such as \texttt{Teknik Komputer D3} at Politeknik Negeri Padang, ratio 101.5:1) rather than closing smaller near-threshold gaps. Conversely, \texttt{DP-MaxCompliance} clears \textbf{4.1$\times$ more programs} (33 vs. 8) at identical cost.
 \item \textbf{Permanent Saturation of Single-Threshold Governance:} Because \texttt{Baseline-Single45} cannot observe the 21 STEM/Health programs in $(30, 45]$ and under-allocates STEM programs exceeding 1:45 (treating their cap as 45 instead of 30), it hits a hard ceiling at \textbf{29.3\% (12/41)} cleared programs, \textbf{38.2\% (14,475)} beneficiary students, and \textbf{54.80\%} overload reduction even when granted all 263 hiring lines. Every exact solver executes in \textbf{0.34 ms to 3.63 ms}, enabling real-time interactive "what-if" sliders inside web BI dashboards.
 \end{enumerate}
@@ -164,20 +165,20 @@ Table II and Fig. 2 evaluate the five solvers on Universitas Siliwangi's finaliz
 \toprule
 \textbf{Budget ($B$)} & \textbf{Algorithm} & \textbf{Cleared ($f_1$)} & \textbf{Chronic Cleared} & \textbf{Beneficiary Students ($f_3$, \%)} & \textbf{Overload Red. ($\text{OR}$, \%)} \\
 \midrule
-**$B = 5$** & DP-MaxCompliance & \textbf{3 / 7} & 1 / 2 & 2,634 (38.5\%) & 24.56\% \\
+\textbf{$B = 5$} & DP-MaxCompliance & \textbf{3 / 7} & 1 / 2 & 2,634 (38.5\%) & 24.56\% \\
  & DP-MaxStudents & 2 / 7 & 0 / 2 & \textbf{3,189 (46.6\%)} & 19.50\% \\
  & Convex-MinOverload & 0 / 7 & 0 / 2 & 0 (0.0\%) & \textbf{41.73\%} \\
  & VPI-SeverityFirst & 0 / 7 & 0 / 2 & 0 (0.0\%) & 28.32\% \\
  & Baseline-Single45 & 2 / 7 & 1 / 2 & 1,313 (19.2\%) & 38.69\% \\
-**$B = 8$** & DP-MaxCompliance / Students & \textbf{4 / 7} & 1 / 2 & \textbf{4,406 (64.4\%)} & 32.06\% \\
+\textbf{$B = 8$} & DP-MaxCompliance / Students & \textbf{4 / 7} & 1 / 2 & \textbf{4,406 (64.4\%)} & 32.06\% \\
  & Convex-MinOverload & 1 / 7 & 1 / 2 & 611 (8.9\%) & \textbf{58.63\%} \\
  & VPI-SeverityFirst & 2 / 7 & \textbf{2 / 2 (100\%)} & 1,406 (20.5\%) & 45.91\% \\
  & Baseline-Single45 & 3 / 7 & 1 / 2 & 3,085 (45.1\%) & 46.19\% \\
-**$B = 15$** & DP-MaxCompliance / Students & \textbf{6 / 7} & 1 / 2 & \textbf{6,049 (88.4\%)} & 69.43\% \\
+\textbf{$B = 15$} & DP-MaxCompliance / Students & \textbf{6 / 7} & 1 / 2 & \textbf{6,049 (88.4\%)} & 69.43\% \\
  & Convex-MinOverload & 2 / 7 & 1 / 2 & 1,313 (19.2\%) & \textbf{89.14\%} \\
  & VPI-SeverityFirst & 4 / 7 & \textbf{2 / 2 (100\%)} & 3,049 (44.5\%) & 83.29\% \\
  & Baseline-Single45 & 4 / 7 & 1 / 2 & 4,502 (65.8\%) & 48.03\% \\
-**$B = 21$** & All 4 Dual-Threshold Solvers & \textbf{7 / 7} & \textbf{2 / 2} & \textbf{6,844 (100.0\%)} & \textbf{100.00\%} \\
+\textbf{$B = 21$} & All 4 Dual-Threshold Solvers & \textbf{7 / 7} & \textbf{2 / 2} & \textbf{6,844 (100.0\%)} & \textbf{100.00\%} \\
  & Baseline-Single45 & 4 / 7 & 1 / 2 & 4,502 (65.8\%) & 48.03\% \\
 \bottomrule
 \end{tabular}
@@ -207,7 +208,7 @@ This paper formulated the Multi-Objective Constrained Lecturer Allocation Proble
 \bibitem{b4} Ministry of Research, Technology, and Higher Education of the Republic of Indonesia, \textit{Regulation No. 2 of 2016 on Amendment to Regulation No. 26 of 2015 Concerning Educator Registration in Higher Education Institutions} (Permenristekdikti No. 2/2016), Jakarta, Indonesia, 2016.
 \bibitem{b5} Ministry of Research, Technology, and Higher Education of the Republic of Indonesia, \textit{Regulation No. 51 of 2018 on Establishment, Modification, Dissolution of Public Higher Education Institutions, and Licensing of Private Higher Education Institutions} (Permenristekdikti No. 51/2018), Jakarta, Indonesia, 2018.
 \bibitem{b6} A. Stojanov and B. K. Daniel, "A decade of research into the application of big data and analytics in higher education: A systematic review of the literature," \textit{Education and Information Technologies}, vol. 29, pp. 5807--5831, 2024, doi: 10.1007/s10639-023-12033-8.
-\bibitem{b7} M. Correa-Peralta, J. Vinueza-Martínez, and L. Castillo-Heredia, "Evolution, topics and relevant research methodologies in business intelligence and data analysis in the academic management of higher education institutions: A literature review," \textit{Results in Engineering}, vol. 25, Art. no. 103782, 2025, doi: 10.1016/j.rineng.2024.103782.
+\bibitem{b7} M. Correa-Peralta, J. Vinueza-Mart\'inez, and L. Castillo-Heredia, "Evolution, topics and relevant research methodologies in business intelligence and data analysis in the academic management of higher education institutions: A literature review," \textit{Results in Engineering}, vol. 25, Art. no. 103782, 2025, doi: 10.1016/j.rineng.2024.103782.
 \bibitem{b8} R. Sequeira, A. Reis, P. Alves, and F. Branco, "Roadmap for implementing business intelligence systems in higher education institutions: Systematic literature review," \textit{Information}, vol. 15, no. 4, Art. no. 208, 2024, doi: 10.3390/info15040208.
 \bibitem{b9} H. M. Astuti, R. P. Wibowo, and A. Herdiyanti, "Towards the national higher education database in Indonesia: Challenges to data governance implementation from the perspective of a public university," \textit{Procedia Computer Science}, vol. 234, pp. 1322--1331, 2024, doi: 10.1016/j.procs.2024.03.130.
 \bibitem{b10} Q. Xu, "Study on educational decision support system integrating big data analysis and visualization," in \textit{Proc. 3rd Int. Conf. Educational Knowledge and Informatization (EKI '25)}, Chongqing, China, Jul. 2025, pp. 500--505, doi: 10.1145/3765325.3765408.

@@ -1,5 +1,7 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lineno}
 \usepackage{times}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -10,13 +12,14 @@
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single}
-\onehalfspacing
+\doublespacing
 
 \title{\textbf{Uncovering the Macro-Micro Aggregation Masking Effect in Higher Education Capacity Governance: A Multi-Institutional Dimensional Business Intelligence and Dual-Threshold Prescriptive Framework}}
 \author{Anonymous Author(s) for Double-Blind Peer Review}
 \date{}
 
 \begin{document}
+\linenumbers
 \maketitle
 
 \begin{abstract}
@@ -131,10 +134,10 @@ PDDikti renders program tables dynamically via client-side JavaScript without a 
 The warehouse implements a Kimball Star Schema (Kimball \& Ross, 2013) at the periodic-snapshot grain of \textbf{one study program entity per reporting semester}. Central fact table \texttt{Fact\_Kapasitas\_Pendidikan} links via explicit keys to three conformed dimensions:
 
 \begin{itemize}
-\item **\texttt{Dim\_Universitas}:** Primary key \texttt{id\_univ}, storing institution name, PTN-BLU legal class, institutional category (\texttt{University}, \texttt{Polytechnic}, \texttt{Institute}), city, and province.
-\item **\texttt{Dim\_Prodi}:** Primary key \texttt{id\_prodi} maps one-to-one onto composite entity \texttt{(id\_univ, kode\_prodi, jenjang)}. Its attributes store program name, degree level (\texttt{D3}, \texttt{D4}, \texttt{S1}, \texttt{S2}, \texttt{S3}, \texttt{Profesi}), composite key \texttt{prodi\_jenjang}, status, accreditation, faculty, disciplinary cluster (\texttt{STEM} vs. \texttt{Social/Humanities}), PPG flag, and statutory ceiling $\tau_i \in \{30, 45\}$.
-\item **\texttt{Dim\_Waktu}:** Integer chronological surrogate key \texttt{id\_waktu\_sort} (\texttt{20231} for 2023/24 Odd through \texttt{20251} for 2025/26 Odd), reporting label, semester parity (\texttt{Odd}/\texttt{Even}), and academic year.
-\item **\texttt{Fact\_Kapasitas\_Pendidikan}:** Composite grain \texttt{(id\_univ, id\_prodi, id\_waktu\_sort)} storing semi-additive snapshot counts (\texttt{jumlah\_mahasiswa} $M_{i,t}$, \texttt{jumlah\_dosen\_penghitung\_rasio} $D_{i,t}$, \texttt{dosen\_tetap}, \texttt{dosen\_tidak\_tetap}, \texttt{total\_dosen}), atomic ratio $r_{i,t}$, and binary compliance flags.
+\item \textbf{\texttt{Dim\_Universitas}:} Primary key \texttt{id\_univ}, storing institution name, PTN-BLU legal class, institutional category (\texttt{University}, \texttt{Polytechnic}, \texttt{Institute}), city, and province.
+\item \textbf{\texttt{Dim\_Prodi}:} Primary key \texttt{id\_prodi} maps one-to-one onto composite entity \texttt{(id\_univ, kode\_prodi, jenjang)}. Its attributes store program name, degree level (\texttt{D3}, \texttt{D4}, \texttt{S1}, \texttt{S2}, \texttt{S3}, \texttt{Profesi}), composite key \texttt{prodi\_jenjang}, status, accreditation, faculty, disciplinary cluster (\texttt{STEM} vs. \texttt{Social/Humanities}), PPG flag, and statutory ceiling $\tau_i \in \{30, 45\}$.
+\item \textbf{\texttt{Dim\_Waktu}:} Integer chronological surrogate key \texttt{id\_waktu\_sort} (\texttt{20231} for 2023/24 Odd through \texttt{20251} for 2025/26 Odd), reporting label, semester parity (\texttt{Odd}/\texttt{Even}), and academic year.
+\item \textbf{\texttt{Fact\_Kapasitas\_Pendidikan}:} Composite grain \texttt{(id\_univ, id\_prodi, id\_waktu\_sort)} storing semi-additive snapshot counts (\texttt{jumlah\_mahasiswa} $M_{i,t}$, \texttt{jumlah\_dosen\_penghitung\_rasio} $D_{i,t}$, \texttt{dosen\_tetap}, \texttt{dosen\_tidak\_tetap}, \texttt{total\_dosen}), atomic ratio $r_{i,t}$, and binary compliance flags.
 \end{itemize}
 Iterative DSR auditing of our initial prototype ETL script (\texttt{run\_etl.py}) and Google Looker Studio dashboard uncovered two upstream schema flaws and five downstream semantic failure modes. Upfront, the prototype assigned \texttt{id\_waktu} alphabetically (\texttt{Ganjil 2023 = 1}, \texttt{Ganjil 2024 = 2}, \texttt{Ganjil 2025 = 3}, \texttt{Genap 2023 = 4}, \texttt{Genap 2024 = 5}), scrambling longitudinal lines; in addition, \texttt{Dim\_Prodi} dropped one newly created foreign key (\texttt{74202}, \texttt{Hukum Bisnis S1}), leaving 40 dimension rows against 41 fact entities. Enforcing integer chronological keys (\texttt{20231..20251}) and an automated pre-load referential-integrity assertion eliminates both warehouse defects. Downstream, the governed Looker Studio semantic layer binds KPIs strictly to four calculated-field rules:
 
@@ -339,7 +342,7 @@ Table 6 tests three governance regimes across UNSIL's 175 valid program-semester
 \midrule
 Baseline A: Macro Institutional Ratio ($\le 30 / 45$) & 0 & 0 & 28 / 7 & 0.0\% (complete masking) \\
 Baseline B: Uniform Program Ceiling ($>1:45$ Only) & 15 & 4 & 13 (46.4\%) / 3 (42.9\%) & 53.6\% (5-sem) / 57.1\% (latest) \\
-**Proposed: Dual-Threshold Kimball BI (STEM $>1:30$, Soc $>1:45$)** & \textbf{28 (+86.7\%)} & \textbf{7 (+75.0\%)} & \textbf{0 / 0} & \textbf{100.0\% statutory alignment} \\
+\textbf{Proposed: Dual-Threshold Kimball BI (STEM $>1:30$, Soc $>1:45$)} & \textbf{28 (+86.7\%)} & \textbf{7 (+75.0\%)} & \textbf{0 / 0} & \textbf{100.0\% statutory alignment} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -469,9 +472,9 @@ Macro-level staffing indicators published by national higher education registrie
 Four verified findings anchor this contribution. First, extracting data from non-API public registries requires deterministic quality gates capable of catching 98.79\% metadata drift and 672 restructuring key collisions prior to warehouse loading. Second, macro-micro aggregation masking is systemic: while 100.0\% of 42 PTN-BLU institutions display compliant macro ratios below 30 in 2025/26 Odd (national weighted ratio 11.53), 57.14\% operate programs above 1:30 and 35.71\% mask verified dual-threshold statutory breaches requiring 263 targeted hires nationwide, while naive unweighted averaging introduces up to 256.01\% distortion. Third, self-service BI tools connected without governed calculated metrics, composite \texttt{(program, degree)} keys, and chronological surrogate sorting trigger five reproducible semantic failure modes that corrupt executive KPIs. Fourth, enforcing Indonesia's statutory dual thresholds (1:30 STEM vs. 1:45 Social/Humanities) doubles national breach detection (+100.0\%), expands active violation detection at UNSIL by 75.0\% (7 vs. 4 programs), isolates two chronic 100\% violating units via VPI, and maps exact Pareto hiring schedules across budgets of 5 to 21 lecturers. Together, these verified artifacts deliver a reproducible blueprint for transparent, evidence-based faculty governance in public higher education.
 
 \section*{Declarations}
-\textbf{Funding:} This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\textbf{Funding Information:} Authors do not declare any funding supporting this research.
 
-\textbf{Competing Interests:} The authors declare no competing financial or non-financial interests.
+\textbf{Conflict of Interest:} The author(s) declare(s) that there is no conflict of interest regarding the publication of this paper.
 
 \textbf{Ethics Approval:} Not applicable; this study analyzes exclusively publicly accessible institutional registry records published by PDDikti.
 
@@ -487,7 +490,7 @@ Four verified findings anchor this contribution. First, extracting data from non
 
 \hangindent=0.5in\hangafter=1 Bakri, A. A., Vanchapo, A. R., Assery, S., Usulu, E. M., \& Juli, L. (2023). The evaluation of PDDIKTI user acceptance using the unified theory of acceptance and use of technology approach. \textit{Jurnal Informasi dan Teknologi}, 5(3), 31--35. \url{https://doi.org/10.60083/jidt.v5i3.389}
 
-\hangindent=0.5in\hangafter=1 Ceriani, L., \& Verme, P. (2012). The origins of the Gini index: Extracts from \textit{Variabilità e Mutabilità} (1912) by Corrado Gini. \textit{The Journal of Economic Inequality}, 10(3), 421--443. \url{https://doi.org/10.1007/s10888-011-9188-x}
+\hangindent=0.5in\hangafter=1 Ceriani, L., \& Verme, P. (2012). The origins of the Gini index: Extracts from \textit{Variabilit\`a e Mutabilit\`a} (1912) by Corrado Gini. \textit{The Journal of Economic Inequality}, 10(3), 421--443. \url{https://doi.org/10.1007/s10888-011-9188-x}
 
 \hangindent=0.5in\hangafter=1 Chaudhuri, S., Dayal, U., \& Narasayya, V. R. (2011). An overview of business intelligence technology. \textit{Communications of the ACM}, 54(8), 88--98. \url{https://doi.org/10.1145/1978542.1978562}
 
@@ -495,7 +498,7 @@ Four verified findings anchor this contribution. First, extracting data from non
 
 \hangindent=0.5in\hangafter=1 Chigbu, B. I., \& Makapela, S. L. (2025). Data-driven leadership in higher education: Advancing sustainable development goals and inclusive transformation. \textit{Sustainability}, 17(7), 3116. \url{https://doi.org/10.3390/su17073116}
 
-\hangindent=0.5in\hangafter=1 Correa-Peralta, M., Vinueza-Martínez, J., \& Castillo-Heredia, L. (2025). Evolution, topics and relevant research methodologies in business intelligence and data analysis in the academic management of higher education institutions: A literature review. \textit{Results in Engineering}, 25, 103782. \url{https://doi.org/10.1016/j.rineng.2024.103782}
+\hangindent=0.5in\hangafter=1 Correa-Peralta, M., Vinueza-Mart\'inez, J., \& Castillo-Heredia, L. (2025). Evolution, topics and relevant research methodologies in business intelligence and data analysis in the academic management of higher education institutions: A literature review. \textit{Results in Engineering}, 25, 103782. \url{https://doi.org/10.1016/j.rineng.2024.103782}
 
 \hangindent=0.5in\hangafter=1 Elugbaju, W. K., Okeke, N. I., \& Alabi, O. A. (2024). Conceptual framework for enhancing decision-making in higher education through data-driven governance. \textit{Global Journal of Advanced Research and Reviews}, 2(2), 16--30. \url{https://doi.org/10.58175/gjarr.2024.2.2.0055}
 

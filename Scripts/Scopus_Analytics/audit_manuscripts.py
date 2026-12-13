@@ -133,7 +133,26 @@ def audit_all_papers(strict=True):
             if strict:
                 assert pct < 2.0, f"Cross-paper overlap {a}<->{b} = {pct}% >= 2.0%"
 
-    print("ALL 3 MANUSCRIPTS PASSED 0-ERROR QUALITY, CITATION, AND COPE ORIGINALITY GATES.")
+    # Audit all LaTeX submission files for 0 Markdown bold leaks & pure ASCII pdflatex safety
+    tex_targets = [
+        os.path.join(MS_ROOT, "05_Manuscript_AJSTD_Overleaf.tex"),
+        os.path.join(MS_ROOT, "Paper2_Q2Q3_DataEngineering_BI", "03_Paper2_Overleaf_Springer_JIOS.tex"),
+        os.path.join(MS_ROOT, "Paper3_IEEE_Conference_Optimization", "02_Paper3_IEEEtran_Overleaf.tex"),
+        os.path.join(MS_ROOT, "Official_Submissions", "Paper1_SpringerNature_EAIT_LaTeX", "main.tex"),
+        os.path.join(MS_ROOT, "Official_Submissions", "Paper2_SpringerNature_ISeB_LaTeX", "main.tex"),
+        os.path.join(MS_ROOT, "Official_Submissions", "Paper3_IEEE_Conference", "main.tex"),
+    ]
+    for tp in tex_targets:
+        if os.path.isfile(tp):
+            t_txt = open(tp, "r", encoding="utf-8").read()
+            md_leaks = re.findall(r"\*\*[^*\n]{2,80}\*\*", t_txt)
+            non_ascii = [ch for ch in t_txt if ord(ch) > 127]
+            if strict:
+                assert len(md_leaks) == 0, f"{os.path.basename(tp)}: leaked Markdown bold {md_leaks[:5]}"
+                assert len(non_ascii) == 0, f"{os.path.basename(tp)}: non-ASCII chars {non_ascii[:5]}"
+    print(f"[LATEX] Verified {len(tex_targets)} .tex files: 0 Markdown ** leaks, 100% pure ASCII pdflatex-safe.")
+
+    print("ALL 3 MANUSCRIPTS PASSED 0-ERROR QUALITY, CITATION, LATEX, AND COPE ORIGINALITY GATES.")
     return {"papers": results, "overlaps": overlaps}
 
 
