@@ -1,164 +1,69 @@
-# IMPLEMENTASI BUSINESS INTELLIGENCE BERBASIS DATA WAREHOUSE PADA PANGKALAN DATA PENDIDIKAN TINGGI DI UNIVERSITAS SILIWANGI
-   
-[![Python Version](https://img.shields.io/badge/Python-3.8+-blue.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![Selenium](https://img.shields.io/badge/Selenium-4.0+-green.svg?style=for-the-badge&logo=selenium&logoColor=white)](https://www.selenium.dev)
-[![Pandas](https://img.shields.io/badge/Pandas-1.5+-purple.svg?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org)
-[![Looker Studio](https://img.shields.io/badge/Looker_Studio-Google-blue.svg?style=for-the-badge&logo=google&logoColor=white)](https://lookerstudio.google.com)
-[![Database](https://img.shields.io/badge/Data_Warehouse-Star_Schema-orange.svg?style=for-the-badge&logo=databricks&logoColor=white)](#)
+# Higher Education Capacity Governance Business Intelligence & Dimensional Data Warehouse (Indonesia PTN-BLU & Universitas Siliwangi)
 
-An end-to-end, academic-grade Business Intelligence (BI) system and Decision Support System (DSS) designed to analyze, monitor, and visualize higher education academic capacity (lecturer-to-student ratios) across **Universitas Siliwangi (UNSIL)** and **53 PTN-BLU** (State Universities - Public Service Bodies) in Indonesia. 
+[![BI Reproducibility & ETL Integrity CI](https://github.com/fauzinoorsyabani/Tugas-Akhir/actions/workflows/ci_reproducibility.yml/badge.svg)](https://github.com/fauzinoorsyabani/Tugas-Akhir/actions/workflows/ci_reproducibility.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
+[![Kimball Star Schema](https://img.shields.io/badge/Data_Warehouse-Kimball_Star_Schema-117864.svg?style=flat-square)](#)
+[![Looker Studio](https://img.shields.io/badge/BI_Dashboard-Google_Looker_Studio-1F618D.svg?style=flat-square&logo=google&logoColor=white)](https://lookerstudio.google.com)
+[![Scopus & IEEE Portfolio](https://img.shields.io/badge/Research_Output-3_Scopus_%2F_IEEE_Papers-922B21.svg?style=flat-square)](#research-publication-portfolio)
 
-Developed as an undergraduate thesis (*Tugas Akhir*), this project transitions institutional data from static, fragmented reporting into a dynamic, multi-dimensional decision-making resource by implementing the structured **6-Phase Business Intelligence Roadmap** (Moss & Atre, 2003).
+An end-to-end, reproducible **Business Intelligence (BI)**, **Dimensional Data Warehousing**, and **Prescriptive Decision Support System (DSS)** repository built atop Indonesia's National Higher Education Database (**PDDikti**). Spanning **44 Indonesian Public Service Agency (PTN-BLU) institutions** (**16,564 raw program-semester records**; **12,181 verified active observations** across **42 institutions**) over five consecutive semesters (`2023/24 Odd` to `2025/26 Odd`) alongside a governed institutional Kimball Star Schema deployment at **Universitas Siliwangi (UNSIL)**, this codebase verifies every statistical, data-quality, and optimization claim via automated **GitHub Actions CI**.
 
 ---
 
-## 🗺️ System Architecture & Data Flow
+## Core Scientific & Engineering Highlights
 
-The system employs a standard BI architecture that systematically extracts raw web data, processes it through a strict ETL pipeline, stores it in a structured Dimensional Data Warehouse (Star Schema), and serves it to academic leaders via visual analytics and Looker Studio.
-
-```mermaid
-graph TD
-    %% Data Source Phase
-    subgraph A[1. Data Ingestion & Scraping]
-        A1[PDDikti Portal] -->|Selenium Web Scraper| A2[Raw CSV/XLSX Datasets]
-    end
-
-    %% ETL & DW Phase
-    subgraph B[2. ETL & Dimensional Modeling]
-        A2 -->|Extract| B1[Python Pandas ETL Pipeline]
-        B1 -->|Transform: Clean, Add Fakultas & Rumpun Ilmu, Parse Ratios| B1
-        B1 -->|Load| B2[(Star Schema Data Warehouse)]
-        B2 -->|Dimension Table| D1[Dim_Waktu]
-        B2 -->|Dimension Table| D2[Dim_Universitas]
-        B2 -->|Dimension Table| D3[Dim_Prodi]
-        B2 -->|Fact Table| F1[Fact_Kapasitas_Pendidikan]
-    end
-
-    %% Analytics & DSS Phase
-    subgraph C[3. Analytics & Decision Support]
-        B2 -->|Flatten Master CSV| C1[Google Looker Studio Dashboard]
-        B2 -->|Automated Visualizations| C2[Matplotlib/Seaborn Trend Charts]
-        C1 -->|Compliance Profiling & KPI Metrics| D[Decision Support System <br>for Academic Administrators]
-        C2 -->|Regulatory Compliance Reports| D
-    end
-
-    classDef stage fill:#f9f9f9,stroke:#333,stroke-width:2px;
-    class A,B,C stage;
-```
+1. **Deterministic Non-API ETL Quality Gate (44 PTN-BLU):** Intercepts `98.79%` binary DOM header drift (`43/44` campuses — *Single-Site Scraper Calibration Fallacy*), `100` exact duplicates, `652` composite-key collisions (`672` excess rows, `78.07%` driven by `Alih Bentuk` restructuring), and `4,280` unparseable `"-"` ratios (`25.84%`; MCAR rejected at $\chi^2 = 9{,}463.43$, Cramér's $V = 0.7717$).
+2. **Macro-Micro Aggregation Masking Proof:** Although **100.0% (42/42)** of benchmarked PTN-BLU institutions maintain compliant macro ratios $\le 30$ in `2025/26 Odd` (national weighted ratio `11.53`, Gini `0.5006`), **57.14% (24/42)** hold programs exceeding `1:30` and **35.71% (15/42)** conceal verified statutory dual-threshold breaches (`42` programs; `+100.0%` over uniform `1:45` auditing), requiring **+263 targeted lecturer hires nationwide** (`73.8%` STEM/Health). Naive unweighted averaging produces up to **256.01% distortion**.
+3. **Governed Kimball Star Schema & Self-Service BI Remediation:** Fixes alphabetical `Dim_Waktu` ordering (Kendall $\tau: 0.40 \to 1.00$ via `YYYY{1|2}` keys), resolves orphan foreign key `74202` (`41/41` PK coverage), enforces composite `Prodi_Jenjang` entity keys (eliminating `+47.76%` homonymous S1/S2 distortion and `33.3%` false-positive Looker Studio compliance alerts), and embeds a 6-rule blocking ETL assertion suite.
+4. **Sub-4-Millisecond Exact Prescriptive Optimization (MOCLAP):** Benchmarks exact 0-1 Knapsack Dynamic Programming (`DP-MaxCompliance`, `DP-MaxStudents`) and provably optimal separable convex marginal minimization (`Convex-MinOverload`) across 14 violating PTN-BLU institutions (`41` programs, `37,846` students, $B = 10 \dots 263$) and UNSIL (`7` programs, `6,844` students, $B = 3 \dots 21$).
 
 ---
 
-## 📖 The 6-Phase Business Intelligence Roadmap
+## Research Publication Portfolio (3 Distinct COPE-Compliant Manuscripts)
 
-This research is structured around the **6-Phase BI Roadmap** by Moss & Atre (2003), ensuring that each technical step has direct academic justification, regulatory alignment, and institutional utility.
+All manuscripts, 100% English 300 DPI figures, Word `.docx`, Overleaf `.tex`, official two-column `IEEEtran`, cover letters, and **50 live-verified Crossref/OpenAlex/Scite.ai/SciSpace references** are archived in [`Skripsi/Jurnal/Publikasi_Jurnal_AJSTD/Scopus_BI_Manuscript/`](Skripsi/Jurnal/Publikasi_Jurnal_AJSTD/Scopus_BI_Manuscript/):
 
-### 1. Justification Phase
-* **Context**: Higher education quality is highly dependent on institutional capacity. **Permendikbud No. 3 Tahun 2020** enforces strict standards for the **Lecturer-to-Student Ratio**:
-  * **1:30** maximum for Science/Technology (Saintek) programs.
-  * **1:45** maximum for Social/Humanities (Soshum) programs.
-* **Problem**: Currently, academic capacity data is presented statically, making longitudinal trend analysis difficult and blocking proactive compliance monitoring.
-* **Objective**: Build a Business Intelligence Decision Support System (DSS) to monitor lecturer-student ratios across reporting semesters, profiling compliant vs. non-compliant study programs based on their respective scientific disciplines.
-
-### 2. Planning Phase
-* **Data Sources**: Public data scraped from the official [PDDikti Portal](https://pddikti.kemdiktisaintek.go.id/).
-* **Scope**: Longitudinal data spanning **5 semesters** (from *Ganjil 2023* to *Ganjil 2025*) across **53 PTN-BLU** universities, classified into 3 operational zones.
-
-### 3. Business Analysis Phase
-The system measures core academic capacity indicators. The primary metric is the **Academic Capacity Ratio**:
-
-$$\text{Capacity Ratio} = \frac{\text{Jumlah Mahasiswa Aktif}}{\text{Jumlah Dosen Penghitung Rasio}}$$
-
-* **Key Analytical Metrics**:
-  * **Jumlah Mahasiswa Aktif** (Active Students Count)
-  * **Jumlah Dosen Penghitung Rasio** (Calculation-Eligible Lecturers)
-  * **Fakultas & Rumpun Ilmu** (Faculty and Discipline: Sains/Sosial) for dynamic filtering.
-
-### 4. Design Phase (Dimensional Modeling)
-To support multi-dimensional analysis, the system's Data Warehouse uses a **Star Schema** design, separating factual numeric transactions from descriptive dimensions. It optimizes query execution speeds, simplifies Looker Studio integration, and ensures data integrity.
-
-### 5. Construction Phase (ETL & Visualizations)
-The construction phase is automated via a robust Python ETL pipeline:
-1. **Extract**: Reads raw scraped CSVs.
-2. **Transform**:
-   * Clears missing values.
-   * Parses string ratios (e.g., `1:42.5` $\rightarrow$ float `42.5`).
-   * Maps each program to its **Fakultas** (e.g., Teknik, Ekonomi) and **Rumpun Ilmu** (Sains/Sosial).
-3. **Load**: Populates the Star Schema files and generates a flattened master table (`master_looker_unsil.csv`) tailored for Looker Studio.
-4. **Automated Data Viz**: Generates and saves analytical charts with dual-threshold DIKTI lines into the `Outputs/Visualizations/` directory.
-
-### 6. Deployment Phase
-* **Dashboard Deployment**: The flattened data warehouse is linked to Google Looker Studio, providing interactive, filterable dashboards.
-* **Faculty-Level Drilldown**: Users can slice and dice data by Faculty and Discipline (Sains/Sosial) to locate structural bottlenecks.
+| Paper | Specific BI / IS Niche | Recommended Free ($0 APC) Scopus / IEEE Targets | Ready-to-Submit Artifacts |
+| :--- | :--- | :--- | :--- |
+| **Paper 1** | Higher Education Capacity Governance, Macro-Micro Ecological Fallacy & Dual-Threshold BI | *Education and Information Technologies* (Springer, Q1 $0 Sub.), *Journal of Decision Systems* (T&F, Q1 $0), *AJSTD* (Q4 Diamond OA $0) | `01_Title_Page_AJSTD_Scopus.docx`, `06_Manuscript_Submission_Ready.docx`, `05_Manuscript_AJSTD_Overleaf.tex` |
+| **Paper 2** | Non-API Public Registry ETL Quality, Non-MCAR Missingness & Self-Service BI Semantic Audit | *ACM JDIQ* (Q1/Q2 $0 Sub.), *Information Systems and e-Business Management* (Springer, Q2 $0), *IJISPM* (Q2 Diamond OA), *JIOS* (Q3 Diamond OA) | `Paper2_Q2Q3_DataEngineering_BI/04_Paper2_Submission_Ready.docx`, `03_Paper2_Overleaf_Springer_JIOS.tex` |
+| **Paper 3** | Exact Dynamic Programming & Convex Marginal Solvers for Constrained Faculty Allocation (MOCLAP) | *EECSI / ISRITI / ICoSDIA / ICICoS* (IEEE Xplore Scopus Conferences) & *IEEE Trans. Engineering Management / Systems Journal* (Q1 $0 Sub.) | `Paper3_IEEE_Conference_Optimization/02_Paper3_IEEEtran_Overleaf.tex`, `03_Paper3_IEEE_TwoColumn_Word.docx` |
 
 ---
 
-## 🛠️ Installation & Setup
+## Quick Reproduction (Local & CI)
 
-### Prerequisites
-* Python 3.8 or higher
-* Google Chrome Browser (for Selenium WebDriver)
-
-### 1. Clone & Set Up Virtual Environment
 ```bash
 git clone https://github.com/fauzinoorsyabani/Tugas-Akhir.git
-cd "Tugas-Akhir"
-python -m venv .venv
+cd Tugas-Akhir
+pip install -r requirements.txt
 
-# On Windows:
-.venv\Scripts\activate
-```
+# 1. Run governed Kimball Star Schema ETL, 6-rule assertions & all 10 English 300 DPI thesis charts
+python Scripts/run_pipeline.py
 
-### 2. Install Dependencies
-```bash
-pip install pandas numpy selenium webdriver-manager openpyxl matplotlib seaborn
-```
+# 2. Reproduce all 3 Scopus/IEEE papers' analytics and regenerate all 100% English 300 DPI journal figures
+python Scripts/Scopus_Analytics/run_national_benchmark.py
+python Scripts/Scopus_Analytics/run_etl_ssbi_audit.py
+python Scripts/Scopus_Analytics/run_moclap_solvers.py
+python Scripts/Scopus_Analytics/generate_all_journal_figures.py
 
----
-
-## 🚀 Usage Instructions
-
-### Step 1: Run the Web Scraper
-```bash
-python scrape_pddikti.py
-```
-
-### Step 2: Run the ETL Pipeline & Visualizer
-To extract the processed scraper results, transform them, map faculties, and auto-generate compliance charts, run:
-```bash
-python Scripts\run_pipeline.py
+# 3. Execute automated reproducibility test suite
+pytest -v tests/test_bi_reproducibility.py
 ```
 
 ---
 
-## 📊 Generated Analytical Outputs
+## Statutory Threshold Reference (Indonesia)
 
-Upon executing the pipeline, the system generates premium analytical assets inside `Outputs/Visualizations/`:
-
-1. **Institutional Trends (`viz_institusi.png`)**: A 3-panel line and bar chart showing institutional progress across 5 semesters, featuring dual DIKTI limit lines.
-2. **Program Study Heatmap (`heatmap_prodi_semester.png`)**: A color-coded matrix showing the semester-by-semester ratio progression.
-3. **Latest Compliance Ranking (`bar_rasio_prodi_terbaru.png`)**: A horizontal bar chart presenting ratios for the latest semester. Programs violating their respective DIKTI limits are highlighted in **red** (Extreme) or **orange** (Warning).
-4. **Discipline Comparison (`line_tren_sains_vs_sosial.png`)**: Compares the average burden of Science vs. Social programs against Permendikbud No.3/2020 thresholds.
-5. **Dynamic Dashboard Summary (`dashboard_final.png`)**: An aggregated high-resolution dashboard combining institutional trend lines and matrix heatmaps.
+Under **Permenristekdikti No. 2/2016** and **Permenristekdikti No. 51/2018** (operating within **Permendikbud No. 3/2020** and **Permendikbudristek No. 53/2023**):
+- **STEM, Engineering, Computing, Agriculture, Architecture & Health Sciences:** Maximum **1:30** (`jumlah_mahasiswa / jumlah_dosen_penghitung_rasio`).
+- **Social Sciences, Humanities, Economics, Business, Law & Education:** Maximum **1:45**.
 
 ---
 
-## ⚖️ Compliance & Decision Support Mechanics (DSS)
-
-The system automatically categorizes and flags study programs based on their calculated capacity ratio against Permendikbud No.3/2020:
-
-| Discipline | Threshold Limit | Action Required if Exceeded |
-| :--- | :--- | :--- |
-| **Sains / Teknologi** | **Maximum 1:30** | Stop student intake, recruit permanent lab lecturers. |
-| **Sosial / Humaniora** | **Maximum 1:45** | Redistribute teaching loads, recruit permanent lecturers. |
-
-Programs exceeding these thresholds are flagged as **🔴 High Risk** in the data warehouse, giving university quality assurance boards (*Lembaga Penjaminan Mutu*) a direct prioritization matrix.
-
----
-
-## 🎓 Academic Acknowledgments
-* **Author**: Fauzi Noor Syabani (NPM: 227007042)
-* **Advisors**: Pak Cecep & Pak Irfan
-* **Institution**: Universitas Siliwangi (UNSIL), Tasikmalaya, West Java, Indonesia.
-
----
-*Developed with ❤️ as an academic contribution to Universitas Siliwangi's digital governance.*
+## Authors & Academic Attribution
+- **First Author / Developer:** Fauzi Noorsyabani (NPM `227007042`, `career.fauzinoorsyabani@gmail.com`)
+- **Thesis Advisor I / Co-Author:** Dr. Ir. Acep Irham Gufroni, S.Kom., M.Eng., IPM., ASEAN Eng.
+- **Thesis Advisor II / Co-Author:** Ir. Andi Nur Rachman, M.T.
+- **Thesis Examiners:** Ir. Cecep Muhamad Sidik R., M.T. & Irfan Nafis Sjamsuddin, S.T., M.Kom.
+- **Affiliation:** Department of Information Systems, Faculty of Engineering, Universitas Siliwangi, Tasikmalaya 46196, West Java, Indonesia.
