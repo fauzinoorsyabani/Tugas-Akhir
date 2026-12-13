@@ -38,15 +38,15 @@ When public registries exhibit widespread missing fields, analysts must determin
 
 ### 2.2 Open Government Data Fragility and ETL Engineering
 
-Public-sector analytics frequently depends on open government portals designed for human browsing rather than programmatic ingestion. Systematic reviews by Attard et al. (2015) and Zuiderwijk and Janssen (2014) document persistent technical impediments across national OGD platforms, including inconsistent HTML layouts, missing metadata schemas, absence of REST APIs, and silent structural revisions. In Indonesia, Astuti et al. (2024) identified fragmented institutional ownership and weak metadata standardization across university PDDikti submissions, while Bakri et al. (2023) linked reporting friction to usability weaknesses inside the PDDikti Feeder client.
+Public-sector analytics frequently depends on open government portals designed for human browsing rather than programmatic ingestion. Systematic reviews by Attard et al. (2015), Zuiderwijk and Janssen (2014), and Zainuddin and Akhir (2024) document persistent technical impediments across national OGD platforms, including inconsistent HTML layouts, incomplete metadata schemas, absence of REST APIs, and silent structural revisions. In Indonesia, Hafidz et al. (2023) quantified open-data portal quality deficits across local government repositories using the Open Data Portal Quality (ODPQ) framework, while Astuti et al. (2024) identified fragmented institutional ownership and weak metadata standardization across university PDDikti submissions and Bakri et al. (2023) linked reporting friction to usability weaknesses inside the PDDikti Feeder client.
 
-Within BI architectures (Chaudhuri et al., 2011; Chen et al., 2012), the extract-transform-load (ETL) layer absorbs this upstream volatility. Vassiliadis (2009) noted that ETL engineering consumes the majority of data warehouse development effort because source anomalies such as natural-key reuse, duplicate extracts, and type drift directly threaten referential integrity. Wixom and Watson (2001) and Popovič et al. (2012) confirmed empirically that data quality and technical infrastructure maturity directly govern BI system success and analytical trust (Elbashir et al., 2008; Trieu, 2017).
+Within BI architectures (Chaudhuri et al., 2011; Chen et al., 2012), the extract-transform-load (ETL) layer absorbs this upstream volatility. Vassiliadis (2009) noted that ETL engineering consumes the majority of data warehouse development effort because source anomalies such as natural-key reuse, duplicate extracts, and type drift directly threaten referential integrity. Because conventional ETL tooling prioritizes workflow orchestration over cross-source semantics, Bansal and Kagemann (2015) argued for semantic-aware ETL integration, while Homayouni (2018) showed that defects inside ETL execution corrupt target data warehouses irrespective of upstream or application quality, requiring dedicated automated ETL testing. Wixom and Watson (2001) and Popovič et al. (2012) confirmed empirically that data quality and technical infrastructure maturity directly govern BI system success and analytical trust (Elbashir et al., 2008; Trieu, 2017).
 
 ### 2.3 Dimensional Modeling Rules and Self-Service BI Governance
 
 Dimensional data warehousing relies on strict grain definitions and additivity contracts (Kimball & Ross, 2013; Moss & Atre, 2003). Periodic-snapshot fact tables store semi-additive balance counts (such as enrolled students per term) that sum legitimately across faculties or programs within one period, but never across multiple periods. Ratio measures are strictly non-additive and must always be derived dynamically from base numerators and denominators ($\sum M / \sum D$).
 
-Modern cloud BI tools simplify visual authoring for non-technical university staff, yet self-service freedom introduces severe semantic hazards. Alpar and Schulz (2016) framed self-service BI governance as a delicate balance between user autonomy and centralized metric control. Empirical investigations by Lennerholt et al. (2018, 2021) identified "making data easy to access and use correctly" and preventing miscalculated user-built reports as top implementation challenges across organizations. Passlick et al. (2023) further mapped architectural maturity requirements for governed SSBI platforms, underscoring the necessity of locked semantic layers. Recent higher education BI reviews (Correa-Peralta et al., 2025; Sequeira et al., 2024; Stojanov & Daniel, 2024) and usability studies (Sorour & Atkins, 2025) corroborate that administrative dashboards frequently falter on data integrity rather than visual layout. Still, empirical engineering audits quantifying exact corruption rates from Selenium DOM extraction through Star Schema foreign keys to Looker Studio false-positive compliance alerts remain absent in the literature.
+Modern cloud BI tools simplify visual authoring for non-technical university staff, yet self-service freedom introduces severe semantic hazards. Alpar and Schulz (2016) framed self-service BI governance as a delicate balance between user autonomy and centralized metric control. Empirical investigations by Lennerholt et al. (2018, 2021) identified "making data easy to access and use correctly" and preventing miscalculated user-built reports as top implementation challenges across organizations. Passlick et al. (2023) further mapped architectural maturity requirements for governed SSBI platforms, underscoring the necessity of locked semantic layers. Recent higher education BI reviews (Correa-Peralta et al., 2025; Sequeira et al., 2024; Stojanov & Daniel, 2024) and usability studies (Sorour & Atkins, 2025) corroborate that administrative dashboards frequently falter on data integrity rather than visual layout. Practitioner accounts from campus analytics teams confirm that systematic back-end data validation is mandatory to maintain trustworthy university dashboards (Abdou et al., 2021). Still, empirical engineering audits quantifying exact corruption rates from Selenium DOM extraction through Star Schema foreign keys to Looker Studio false-positive compliance alerts remain absent in the literature.
 
 ---
 
@@ -72,7 +72,7 @@ Each layer of the BI stack was audited quantitatively using reproducible Python 
 
 ### 3.3 Automated Eight-Rule ETL Assertion Architecture
 
-To shift public-registry BI pipelines from post-hoc manual debugging to automated fault prevention, we formalize an eight-rule deterministic quality gate (`Assert_1` through `Assert_8`) enforced programmatically prior to any warehouse commit or Looker Studio refresh. Every rule operates as a blocking unit assertion covering header schema conformity, composite-key uniqueness, status precedence, denominator positivity, two-decimal arithmetic parity ($|r^{\text{scraped}} - M/D| \le 0.01$), 100% foreign-key coverage, strict monotonic chronological key ordering ($\tau = 1.00$), and governed semantic-layer field validation.
+To shift public-registry BI pipelines from post-hoc manual debugging to automated fault prevention (Homayouni, 2018), we formalize an eight-rule deterministic quality gate (`Assert_1` through `Assert_8`) enforced programmatically prior to any warehouse commit or Looker Studio refresh. Every rule operates as a blocking unit assertion covering header schema conformity, composite-key uniqueness, status precedence, denominator positivity, two-decimal arithmetic parity ($|r^{\text{scraped}} - M/D| \le 0.01$), 100% foreign-key coverage, strict monotonic chronological key ordering ($\tau = 1.00$), and governed semantic-layer field validation.
 
 ---
 
@@ -231,6 +231,8 @@ First, single-site scraper calibration triggered 100% institutional header corru
 
 ## References
 
+Abdou, N., Karimi, A., Murarka, R., & Swarat, S. (2021). Rigorous data validation for accurate dashboards: Experience from a higher education institution. *IT Professional*, 23(3), 95–101. https://doi.org/10.1109/MITP.2021.3073799
+
 Alpar, P., & Schulz, M. (2016). Self-service business intelligence. *Business & Information Systems Engineering*, 58(2), 151–155. https://doi.org/10.1007/s12599-016-0424-6
 
 Ardagna, D., Cappiello, C., Samá, W., & Vitali, M. (2018). Context-aware data quality assessment for big data. *Future Generation Computer Systems*, 89, 548–562. https://doi.org/10.1016/j.future.2018.07.014
@@ -240,6 +242,8 @@ Astuti, H. M., Wibowo, R. P., & Herdiyanti, A. (2024). Towards the national high
 Attard, J., Orlandi, F., Scerri, S., & Auer, S. (2015). A systematic review of open government data initiatives. *Government Information Quarterly*, 32(4), 399–418. https://doi.org/10.1016/j.giq.2015.07.006
 
 Bakri, A. A., Vanchapo, A. R., Assery, S., Usulu, E. M., & Juli, L. (2023). The evaluation of PDDIKTI user acceptance using the unified theory of acceptance and use of technology approach. *Jurnal Informasi dan Teknologi*, 5(3), 31–35. https://doi.org/10.60083/jidt.v5i3.389
+
+Bansal, S. K., & Kagemann, S. (2015). Integrating big data: A semantic extract-transform-load framework. *Computer*, 48(3), 42–50. https://doi.org/10.1109/MC.2015.76
 
 Batini, C., & Scannapieco, M. (2016). Methodologies for information quality assessment and improvement. In *Data and Information Quality* (pp. 353–402). Springer. https://doi.org/10.1007/978-3-319-24106-7_12
 
@@ -253,7 +257,11 @@ Correa-Peralta, M., Vinueza-Martínez, J., & Castillo-Heredia, L. (2025). Evolut
 
 Elbashir, M. Z., Collier, P. A., & Davern, M. J. (2008). Measuring the effects of business intelligence systems: The relationship between business process and organizational performance. *International Journal of Accounting Information Systems*, 9(3), 135–153. https://doi.org/10.1016/j.accinf.2008.03.001
 
+Hafidz, I., Adzanni, G. A., & Rakhmawati, N. A. (2023). Open data portal quality (ODPQ) framework based metric for assessing the quality of open data portals in Indonesian local governments. In *2023 International Conference on Smart-Green Technology in Electrical and Information Systems (ICSGTEIS)* (pp. 127–132). IEEE. https://doi.org/10.1109/ICSGTEIS60500.2023.10424389
+
 Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. *MIS Quarterly*, 28(1), 75–105. https://doi.org/10.2307/25148625
+
+Homayouni, H. (2018). Testing extract-transform-load process in data warehouse systems. In *2018 IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW)* (pp. 158–161). IEEE. https://doi.org/10.1109/ISSREW.2018.000-6
 
 Kimball, R., & Ross, M. (2013). *The data warehouse toolkit: The definitive guide to dimensional modeling* (3rd ed.). Wiley.
 
@@ -288,6 +296,8 @@ Vassiliadis, P. (2009). A survey of extract-transform-load technology. *Internat
 Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. *Journal of Management Information Systems*, 12(4), 5–33. https://doi.org/10.1080/07421222.1996.11518099
 
 Wixom, B. H., & Watson, H. J. (2001). An empirical investigation of the factors affecting data warehousing success. *MIS Quarterly*, 25(1), 17–41. https://doi.org/10.2307/3250957
+
+Zainuddin, Z., & Akhir, E. A. P. (2024). Systematic literature review of data quality in open government data: Trend, methods, and applications. *IEEE Access*, 12, 148466–148487. https://doi.org/10.1109/ACCESS.2024.3475577
 
 Zaveri, A., Rula, A., Maurino, A., Pietrobon, R., Lehmann, J., & Auer, S. (2015). Quality assessment for linked data: A survey. *Semantic Web*, 7(1), 63–93. https://doi.org/10.3233/SW-150175
 

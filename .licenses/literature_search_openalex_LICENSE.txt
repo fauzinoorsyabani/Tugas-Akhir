@@ -1,0 +1,5 @@
+OpenAlex Skill License & Terms Notification
+Timestamp: 2026-12-14T04:50:00+07:00
+
+Notification:
+Please review the OpenAlex terms of use and data licensing at https://help.openalex.org/ and always verify the individual license and terms of any scholarly papers or metadata retrieved via this skill for any usage restrictions.

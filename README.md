@@ -21,7 +21,7 @@ An end-to-end, reproducible **Business Intelligence (BI)**, **Dimensional Data W
 
 ## Research Publication Portfolio (3 Distinct COPE-Compliant Manuscripts)
 
-All manuscripts, 100% English 300 DPI figures, Word `.docx`, Overleaf `.tex`, official two-column `IEEEtran`, cover letters, and **50 live-verified Crossref/OpenAlex/Scite.ai/SciSpace references** are archived in [`Skripsi/Jurnal/Publikasi_Jurnal_AJSTD/Scopus_BI_Manuscript/`](Skripsi/Jurnal/Publikasi_Jurnal_AJSTD/Scopus_BI_Manuscript/):
+All manuscripts, 100% English 300 DPI figures, Word `.docx`, Overleaf `.tex`, official two-column `IEEEtran`, cover letters, and **63 live-verified Crossref/OpenAlex/IEEE Xplore/Scite.ai/SciSpace references** (including 13 IEEE Xplore `10.1109/*` works) are archived in [`Skripsi/Jurnal/Publikasi_Jurnal_AJSTD/Scopus_BI_Manuscript/`](Skripsi/Jurnal/Publikasi_Jurnal_AJSTD/Scopus_BI_Manuscript/):
 
 | Paper | Specific BI / IS Niche | Recommended Free ($0 APC) Scopus / IEEE Targets | Ready-to-Submit Artifacts |
 | :--- | :--- | :--- | :--- |
