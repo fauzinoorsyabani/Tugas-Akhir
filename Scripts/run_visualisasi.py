@@ -192,7 +192,7 @@ def generate_visualizations():
     # -------------------------------------------------------------------------
     fig = plt.figure(figsize=(16.0, 15.5), dpi=300)
     fig.patch.set_facecolor("#FFFFFF")
-    gs = gridspec.GridSpec(3, 2, figure=fig, hspace=0.42, wspace=0.28)
+    gs = gridspec.GridSpec(3, 2, figure=fig, hspace=0.45, wspace=0.56)
     fig.suptitle("Executive Capacity Governance Dashboard: Universitas Siliwangi (2023/24 Odd to 2025/26 Odd)", fontsize=14.5, fontweight="bold", y=0.985)
 
     ax1 = fig.add_subplot(gs[0, 0])
