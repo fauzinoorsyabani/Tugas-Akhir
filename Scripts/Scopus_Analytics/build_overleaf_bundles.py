@@ -1,4 +1,4 @@
-"""
+r"""
 1-Click Ready-to-Upload Overleaf .zip Bundle Packager (Papers 1, 2, and 3)
 ==========================================================================
 Packages each manuscript's Overleaf-ready .tex file (renamed to main.tex inside

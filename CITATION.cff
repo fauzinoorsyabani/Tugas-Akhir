@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this Business Intelligence warehouse, ETL assertion suite, MOCLAP optimization solvers, or multi-institutional PTN-BLU benchmark dataset, please cite this repository."
+title: "Higher Education Capacity Governance Business Intelligence, Dimensional Data Warehouse, and Prescriptive Optimization Suite (Indonesia PTN-BLU & Universitas Siliwangi)"
+type: software
+version: "2.0.0"
+date-released: "2026-12-13"
+license: MIT
+repository-code: "https://github.com/fauzinoorsyabani/Tugas-Akhir"
+keywords:
+  - business intelligence
+  - data warehousing
+  - kimball star schema
+  - higher education analytics
+  - ecological fallacy
+  - self-service business intelligence
+  - prescriptive analytics
+  - dynamic programming
+  - pddikti
+authors:
+  - family-names: "Noorsyabani"
+    given-names: "Fauzi"
+    email: "career.fauzinoorsyabani@gmail.com"
+    affiliation: "Department of Information Systems, Faculty of Engineering, Universitas Siliwangi, Tasikmalaya, Indonesia"
+  - family-names: "Gufroni"
+    given-names: "Acep Irham"
+    affiliation: "Department of Information Systems, Faculty of Engineering, Universitas Siliwangi, Tasikmalaya, Indonesia"
+  - family-names: "Rachman"
+    given-names: "Andi Nur"
+    affiliation: "Department of Information Systems, Faculty of Engineering, Universitas Siliwangi, Tasikmalaya, Indonesia"
